@@ -1,0 +1,29 @@
+{
+  "name": "markdown-to-wechat-formatter",
+  "version": "1.0.0",
+  "description": "A clean, Anthropic-inspired Markdown to WeChat formatter",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build required'",
+    "preview": "python -m http.server 8000"
+  },
+  "keywords": [
+    "markdown",
+    "wechat",
+    "formatter",
+    "converter",
+    "frontend",
+    "anthropic"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/username/markdown-to-wechat-formatter.git"
+  },
+  "homepage": "https://github.com/username/markdown-to-wechat-formatter#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}

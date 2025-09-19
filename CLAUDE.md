@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a **Markdown to WeChat Official Account Formatting Tool** - a pure frontend, no-backend, disposable tool that converts Markdown documents to inline-styled HTML for WeChat Official Account publishing.
+This is a **Markdown to WeChat Official Account Formatting Tool** - a pure frontend static website project that converts Markdown documents to inline-styled HTML for WeChat Official Account publishing.
 
 ### Core Purpose
 - Input: Markdown text (paste/upload .md files)
@@ -14,95 +14,104 @@ This is a **Markdown to WeChat Official Account Formatting Tool** - a pure front
 
 ### Technical Architecture
 - **Pure Frontend**: No backend, no registration, no data storage
-- **Single Page Application**: Simple, responsive interface
-- **Markdown Processing**: Client-side Markdown to HTML conversion
-- **CSS Inlining**: Automatic conversion of CSS styles to inline attributes
+- **Static Website**: Single HTML file with embedded CSS and JavaScript
+- **Markdown Processing**: Client-side Markdown to HTML conversion using marked.js
+- **CSS Inlining**: Automatic conversion of CSS styles to inline attributes for WeChat compatibility
 - **Template System**: Predefined CSS themes for different formatting styles
 
 ## Development Commands
 
-Since this is a new project, common development commands will be:
-- `npm start` or `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run lint` - Run code linting
-- `npm test` - Run tests (if implemented)
+### Testing and Development
+- `python3 -m http.server 8000` - Start local HTTP server on port 8000 for testing
+- Open browser to `http://localhost:8000` to access the application
+
+### File Structure
+```
+/
+├── index.html          # Main HTML page with embedded application
+├── css/
+│   └── main.css        # Application styles with Anthropic-inspired design
+├── js/
+│   └── main.js         # Main application logic with MarkdownFormatter class
+└── docs/
+    └── technical-specification.md  # Detailed technical documentation
+```
 
 ## Key Technical Components
 
-### 1. Markdown Parser
-- Use marked.js or similar for Markdown to HTML conversion
-- Support images, flowcharts, math formulas, basic elements
+### 1. Main Application (js/main.js)
+- **MarkdownFormatter Class**: Core application logic
+- **Real-time Preview**: Debounced input handling for live preview updates
+- **File Import**: Drag & drop and click-to-upload .md file support
+- **Clipboard Copy**: HTML and plain text copy with fallback mechanisms
+- **Keyboard Shortcuts**: Ctrl+S (copy), Ctrl+O (import), Ctrl+D (toggle focus)
+- **Error Handling**: Comprehensive error handling with user-friendly messages
 
-### 2. CSS Inlining Engine
-- Convert external CSS to inline styles
-- Handle CSS specificity and inheritance
-- Ensure WeChat editor compatibility
+### 2. Markdown Processing
+- **marked.js Integration**: CDN-hosted marked.js for Markdown parsing
+- **Fallback Parser**: Simple regex-based parser if marked.js unavailable
+- **WeChat Optimization**: Inline styles applied for WeChat editor compatibility
+- **Content Validation**: File type and size validation (1MB limit)
 
-### 3. Template System
-- Multiple predefined CSS themes
-- Template switching mechanism
-- Style isolation and management
+### 3. CSS Inlining Engine
+- **applyInlineStyles()**: Converts CSS styles to inline style attributes
+- **WeChat Compatibility**: Styles optimized for WeChat Official Account editor
+- **Style Definitions**: Predefined styles for all HTML elements (h1-h4, p, ul, ol, li, blockquote, code, pre, etc.)
 
-### 4. File Handling
-- .md file upload/paste support
-- File reading and parsing
-- Error handling for invalid files
+### 4. User Interface (css/main.css)
+- **Anthropic-Inspired Design**: Clean, modern design system
+- **CSS Variables**: Comprehensive design token system
+- **Responsive Layout**: Grid-based layout that adapts to mobile devices
+- **Interactive Elements**: Hover states, focus indicators, smooth transitions
 
-### 5. Copy to Clipboard
-- One-click HTML copy functionality
-- Clipboard API integration
-- User feedback on copy success
+## Current Implementation Status
 
-## Development Guidelines
+### Completed Features
+- ✅ Real-time Markdown preview
+- ✅ File import (drag & drop + click)
+- ✅ HTML copy with inline styles
+- ✅ Keyboard shortcuts
+- ✅ Responsive design
+- ✅ Error handling and user feedback
+- ✅ WeChat-optimized output
 
-### Privacy First
-- No user data collection or storage
-- All processing happens client-side
-- No external API calls except CDN libraries
+### Technical Specifications
+- **Framework**: Pure vanilla JavaScript (no frameworks)
+- **Dependencies**: marked.js (CDN-only)
+- **Styling**: Custom CSS with CSS variables
+- **Architecture**: Single-page application with class-based structure
+- **Compatibility**: Modern browsers with Clipboard API support
 
-### WeChat Compatibility
-- Test output in WeChat Official Account editor
-- Handle WeChat's CSS restrictions
-- Ensure mobile responsiveness
+## Development Workflow
 
-### Performance Considerations
-- Fast Markdown parsing for large documents
-- Efficient CSS inlining algorithm
-- Minimal external dependencies
+### Testing
+1. Start local server: `python3 -m http.server 8000`
+2. Open `http://localhost:8000` in browser
+3. Test Markdown input and preview functionality
+4. Verify file import and copy operations
+5. Test on mobile devices for responsive behavior
 
-### User Experience
-- Simple, intuitive interface
-- Real-time preview capability
-- Clear error messages and feedback
-
-## File Structure (To be implemented)
-```
-/
-├── index.html          # Main HTML page
-├── css/
-│   ├── main.css        # Application styles
-│   └── themes/         # Predefined style templates
-├── js/
-│   ├── main.js         # Main application logic
-│   ├── parser.js       # Markdown parsing
-│   └── inliner.js      # CSS inlining engine
-├── package.json        # Dependencies and scripts
-└── README.md           # Project documentation
-```
-
-## Third-Party Libraries (Recommended)
-- **marked.js** - Markdown parsing
-- **juice** or similar - CSS inlining
-- **highlight.js** - Code syntax highlighting
-- **mermaid** - Diagram support (optional)
+### Code Structure
+- **Modular Design**: Clear separation of concerns in MarkdownFormatter class
+- **Event-Driven**: Comprehensive event handling for user interactions
+- **Error Resilience**: Graceful fallbacks and error recovery
+- **Performance**: Debounced input handling and efficient DOM manipulation
 
 ## Browser Compatibility
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Mobile browsers for WeChat integration
-- Clipboard API support
-- File API support for .md uploads
+- **Desktop**: Chrome, Firefox, Safari, Edge (modern versions)
+- **Mobile**: iOS Safari, Chrome Mobile, Firefox Mobile
+- **Required APIs**: Clipboard API, File API, Drag & Drop API
+- **Fallback Support**: Basic functionality without modern APIs
 
 ## Security Considerations
-- Sanitize HTML output to prevent XSS
-- Validate file uploads
-- Use secure CDNs for external libraries
+- **Client-Side Only**: No server communication or data transmission
+- **File Validation**: Type and size validation for uploaded files
+- **Content Sanitization**: Basic HTML sanitization through marked.js
+- **No External Dependencies**: Except for marked.js CDN
+
+## Performance Considerations
+- **Lightweight**: Minimal file size and fast loading
+- **Efficient Parsing**: Optimized Markdown processing with debouncing
+- **Memory Management**: Proper cleanup and event handling
+- **CDN Optimization**: External libraries loaded from reliable CDNs
+- 每完成task 中的任务时 都更新一下完成进度
