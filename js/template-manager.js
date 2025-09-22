@@ -33,43 +33,22 @@ class TemplateManager {
         this.templates.set('neizi', {
             name: '内资风',
             description: 'Professional business style with traditional Chinese aesthetics',
-            cssUrl: null, // Uses main.css
+            cssUrl: 'css/themes/neizi.css',
             preview: '💼'
         });
 
         this.templates.set('tech', {
             name: '科技感',
             description: 'Modern tech style with neon effects and dark theme',
-            cssUrl: null, // Uses main.css
+            cssUrl: 'css/themes/tech.css',
             preview: '🚀'
-        });
-
-        this.templates.set('minimal', {
-            name: '简约风',
-            description: 'Clean and elegant minimal style with generous spacing',
-            cssUrl: null, // Uses main.css
-            preview: '✨'
         });
 
         this.templates.set('academic', {
             name: '学术风',
             description: 'Professional academic paper style with clean typography',
-            cssUrl: 'themes/academic.css',
+            cssUrl: 'css/themes/academic.css',
             preview: '🎓'
-        });
-
-        this.templates.set('news', {
-            name: '新闻风',
-            description: 'Modern news/magazine style with attention-grabbing headlines',
-            cssUrl: 'themes/news.css',
-            preview: '📰'
-        });
-
-        this.templates.set('blog', {
-            name: '个人博客',
-            description: 'Warm, friendly style with personal touches and modern design',
-            cssUrl: 'themes/blog.css',
-            preview: '📝'
         });
     }
 
