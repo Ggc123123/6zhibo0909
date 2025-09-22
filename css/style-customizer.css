@@ -1,0 +1,482 @@
+/**
+ * Style Customizer CSS
+ * Styles for the style customization panel and controls
+ */
+
+/* Style Customizer Container */
+.style-customizer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    z-index: 10001;
+    display: none;
+    overflow-y: auto;
+}
+
+.customizer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.customizer-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.customizer-header .close-customizer {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.customizer-header .close-customizer:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.customizer-content {
+    padding: 24px;
+}
+
+.customizer-section {
+    margin-bottom: 32px;
+}
+
+.customizer-section:last-child {
+    margin-bottom: 0;
+}
+
+.customizer-section h4 {
+    margin: 0 0 16px 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.style-controls {
+    display: grid;
+    gap: 16px;
+}
+
+.style-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.style-control label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+}
+
+.style-control input[type="color"] {
+    width: 60px;
+    height: 40px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    transition: border-color 0.2s;
+}
+
+.style-control input[type="color"]:hover {
+    border-color: #667eea;
+}
+
+.style-control input[type="color"]:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.style-control select {
+    padding: 10px 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.style-control select:hover {
+    border-color: #667eea;
+}
+
+.style-control select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.range-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.range-control input[type="range"] {
+    flex: 1;
+    height: 6px;
+    background: #ddd;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.range-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.range-control input[type="range"]::-webkit-slider-thumb:hover {
+    background: #5a67d8;
+}
+
+.range-control input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.range-control input[type="range"]::-moz-range-thumb:hover {
+    background: #5a67d8;
+}
+
+.range-control .range-value {
+    min-width: 50px;
+    padding: 6px 10px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    text-align: center;
+}
+
+.customizer-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.customizer-actions .btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: #333;
+}
+
+.customizer-actions .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    color: white;
+}
+
+.customizer-actions .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.customizer-actions .btn-secondary {
+    background: white;
+    border-color: #ddd;
+    color: #555;
+}
+
+.customizer-actions .btn-secondary:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.preset-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #eee;
+}
+
+.preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+}
+
+.preset-btn {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    color: #555;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-btn:hover {
+    border-color: #667eea;
+    color: #667eea;
+    background: #f8f9ff;
+}
+
+/* Style Customizer Button */
+.style-customizer-btn {
+    margin-left: 8px;
+}
+
+/* Overlay for modal effect */
+.style-customizer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    display: none;
+}
+
+.style-customizer-overlay.active {
+    display: block;
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        transform: translate(-50%, -40%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+}
+
+.style-customizer {
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideOutDown {
+    from {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+    to {
+        transform: translate(-50%, -60%);
+        opacity: 0;
+    }
+}
+
+.style-customizer.hiding {
+    animation: slideOutDown 0.3s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .style-customizer {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .customizer-header {
+        padding: 16px 20px;
+    }
+    
+    .customizer-header h3 {
+        font-size: 16px;
+    }
+    
+    .customizer-content {
+        padding: 20px;
+    }
+    
+    .customizer-section h4 {
+        font-size: 15px;
+    }
+    
+    .customizer-actions {
+        flex-direction: column;
+    }
+    
+    .preset-buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .range-control {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .range-control .range-value {
+        text-align: center;
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .style-customizer {
+        background: #2d3748;
+        border-color: #4a5568;
+    }
+    
+    .customizer-header {
+        background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    }
+    
+    .customizer-section h4 {
+        color: #e2e8f0;
+        border-bottom-color: #4a5568;
+    }
+    
+    .style-control label {
+        color: #cbd5e0;
+    }
+    
+    .style-control input[type="color"],
+    .style-control select {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .style-control input[type="color"]:hover,
+    .style-control select:hover {
+        border-color: #667eea;
+    }
+    
+    .range-control input[type="range"] {
+        background: #4a5568;
+    }
+    
+    .range-control .range-value {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .customizer-actions {
+        border-top-color: #4a5568;
+    }
+    
+    .customizer-actions .btn-secondary {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .preset-btn {
+        background: #4a5568;
+        border-color: #718096;
+        color: #e2e8f0;
+    }
+    
+    .preset-btn:hover {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+    }
+    
+    .preset-section {
+        border-top-color: #4a5568;
+    }
+}
+
+/* Accessibility */
+.style-customizer:focus-within {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.style-customizer[aria-hidden="true"] {
+    display: none;
+}
+
+.style-customizer[aria-hidden="false"] {
+    display: block;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .style-customizer {
+        border: 3px solid currentColor;
+    }
+    
+    .customizer-header {
+        border-bottom: 3px solid currentColor;
+    }
+    
+    .style-control input[type="color"],
+    .style-control select,
+    .customizer-actions .btn,
+    .preset-btn {
+        border: 3px solid currentColor;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .style-customizer,
+    .customizer-actions .btn,
+    .preset-btn,
+    .style-control input[type="color"],
+    .style-control select {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .style-customizer {
+        display: none !important;
+    }
+    
+    .style-customizer-overlay {
+        display: none !important;
+    }
+}

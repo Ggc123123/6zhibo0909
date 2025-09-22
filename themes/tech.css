@@ -1,0 +1,505 @@
+/* 科技感模板 - 现代、前沿的科技风格 */
+
+.theme-tech {
+    /* 全局颜色方案 - 深色科技感 */
+    --theme-primary: #00d4ff;
+    --theme-secondary: #0066ff;
+    --theme-accent: #00ff88;
+    --theme-text-primary: #e0e0e0;
+    --theme-text-secondary: #a0a0a0;
+    --theme-bg-primary: #0a0a0a;
+    --theme-bg-secondary: #1a1a1a;
+    --theme-bg-tertiary: #2a2a2a;
+    --theme-border: #333333;
+    --theme-shadow: rgba(0, 212, 255, 0.3);
+    --theme-glow: rgba(0, 212, 255, 0.5);
+    
+    /* 渐变色 */
+    --theme-gradient-1: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+    --theme-gradient-2: linear-gradient(45deg, #00ff88 0%, #00d4ff 100%);
+    --theme-gradient-3: linear-gradient(90deg, #0066ff 0%, #00d4ff 50%, #00ff88 100%);
+    
+    /* 字体系统 */
+    --theme-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --theme-font-size-base: 16px;
+    --theme-line-height: 1.7;
+    
+    /* 间距系统 */
+    --theme-spacing-xs: 8px;
+    --theme-spacing-sm: 12px;
+    --theme-spacing-md: 20px;
+    --theme-spacing-lg: 32px;
+    --theme-spacing-xl: 48px;
+    --theme-spacing-2xl: 64px;
+    
+    /* 动画 */
+    --theme-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 基础样式 */
+.theme-tech .markdown-preview {
+    font-family: var(--theme-font-family);
+    font-size: var(--theme-font-size-base);
+    line-height: var(--theme-line-height);
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-primary);
+    padding: var(--theme-spacing-lg);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 科技感背景效果 */
+.theme-tech .markdown-preview::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(0, 102, 255, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.theme-tech .markdown-preview > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 标题样式 - 霓虹发光效果 */
+.theme-tech .markdown-preview h1 {
+    color: var(--theme-primary);
+    font-size: 32px;
+    font-weight: 700;
+    margin: var(--theme-spacing-2xl) 0 var(--theme-spacing-lg) 0;
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--theme-gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px var(--theme-glow);
+    animation: glow-pulse 2s ease-in-out infinite alternate;
+}
+
+.theme-tech .markdown-preview h2 {
+    color: var(--theme-secondary);
+    font-size: 24px;
+    font-weight: 600;
+    margin: var(--theme-spacing-xl) 0 var(--theme-spacing-md) 0;
+    padding: var(--theme-spacing-sm) 0;
+    border-bottom: 2px solid var(--theme-accent);
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.theme-tech .markdown-preview h2::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--theme-gradient-2);
+    animation: slide-right 3s ease-in-out infinite;
+}
+
+.theme-tech .markdown-preview h3 {
+    color: var(--theme-accent);
+    font-size: 20px;
+    font-weight: 600;
+    margin: var(--theme-spacing-lg) 0 var(--theme-spacing-sm) 0;
+    letter-spacing: 0.5px;
+}
+
+.theme-tech .markdown-preview h4,
+.theme-tech .markdown-preview h5,
+.theme-tech .markdown-preview h6 {
+    color: var(--theme-text-primary);
+    font-weight: 600;
+    margin: var(--theme-spacing-md) 0 var(--theme-spacing-sm) 0;
+}
+
+/* 段落样式 */
+.theme-tech .markdown-preview p {
+    margin: var(--theme-spacing-md) 0;
+    color: var(--theme-text-primary);
+    opacity: 0.9;
+}
+
+/* 列表样式 */
+.theme-tech .markdown-preview ul,
+.theme-tech .markdown-preview ol {
+    margin: var(--theme-spacing-md) 0;
+    padding-left: var(--theme-spacing-lg);
+}
+
+.theme-tech .markdown-preview li {
+    margin: var(--theme-spacing-sm) 0;
+    color: var(--theme-text-primary);
+    position: relative;
+}
+
+.theme-tech .markdown-preview ul li {
+    list-style-type: none;
+    padding-left: var(--theme-spacing-md);
+}
+
+.theme-tech .markdown-preview ul li::before {
+    content: '▸';
+    color: var(--theme-accent);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview ul li:hover::before {
+    color: var(--theme-primary);
+    transform: translateX(3px);
+}
+
+.theme-tech .markdown-preview ol li {
+    list-style-type: decimal;
+    counter-increment: none;
+}
+
+/* 引用样式 - 全息效果 */
+.theme-tech .markdown-preview blockquote {
+    margin: var(--theme-spacing-lg) 0;
+    padding: var(--theme-spacing-lg);
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 102, 255, 0.1) 100%);
+    border: 1px solid var(--theme-border);
+    border-left: 4px solid var(--theme-primary);
+    color: var(--theme-text-secondary);
+    border-radius: 8px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview blockquote:hover {
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 20px var(--theme-shadow);
+}
+
+.theme-tech .markdown-preview blockquote::before {
+    content: '"';
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-size: 48px;
+    color: var(--theme-primary);
+    opacity: 0.3;
+    font-family: Georgia, serif;
+}
+
+.theme-tech .markdown-preview blockquote p {
+    margin: 0;
+    padding-left: var(--theme-spacing-md);
+}
+
+/* 代码样式 - 终端风格 */
+.theme-tech .markdown-preview code {
+    background-color: var(--theme-bg-tertiary);
+    color: var(--theme-accent);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    border: 1px solid var(--theme-border);
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview code:hover {
+    border-color: var(--theme-accent);
+    box-shadow: 0 0 10px var(--theme-shadow);
+}
+
+.theme-tech .markdown-preview pre {
+    background-color: var(--theme-bg-secondary);
+    border: 1px solid var(--theme-border);
+    border-radius: 8px;
+    padding: var(--theme-spacing-lg);
+    margin: var(--theme-spacing-lg) 0;
+    overflow-x: auto;
+    position: relative;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.theme-tech .markdown-preview pre::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: var(--theme-bg-tertiary);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 8px;
+}
+
+.theme-tech .markdown-preview pre::after {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 15px;
+    width: 12px;
+    height: 12px;
+    background: #ff5f56;
+    border-radius: 50%;
+    box-shadow: 16px 0 0 #ffbd2e, 32px 0 0 #27c93f;
+}
+
+.theme-tech .markdown-preview pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    color: var(--theme-text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    display: block;
+    margin-top: 20px;
+}
+
+/* 链接样式 - 霓虹效果 */
+.theme-tech .markdown-preview a {
+    color: var(--theme-primary);
+    text-decoration: none;
+    position: relative;
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview a::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--theme-gradient-2);
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview a:hover {
+    color: var(--theme-accent);
+}
+
+.theme-tech .markdown-preview a:hover::before {
+    width: 100%;
+}
+
+/* 表格样式 - 矩阵风格 */
+.theme-tech .markdown-preview table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: var(--theme-spacing-lg) 0;
+    border: 1px solid var(--theme-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--theme-shadow);
+}
+
+.theme-tech .markdown-preview th,
+.theme-tech .markdown-preview td {
+    padding: var(--theme-spacing-sm) var(--theme-spacing-md);
+    border-bottom: 1px solid var(--theme-border);
+    text-align: left;
+    transition: var(--theme-transition);
+}
+
+.theme-tech .markdown-preview th {
+    background: var(--theme-gradient-1);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+.theme-tech .markdown-preview tr:hover td {
+    background-color: rgba(0, 212, 255, 0.1);
+}
+
+.theme-tech .markdown-preview tr:last-child td {
+    border-bottom: none;
+}
+
+/* 水平线样式 - 能量波 */
+.theme-tech .markdown-preview hr {
+    border: none;
+    height: 2px;
+    background: var(--theme-gradient-3);
+    margin: var(--theme-spacing-2xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-tech .markdown-preview hr::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    animation: energy-wave 2s linear infinite;
+}
+
+/* 图片样式 - 全息投影 */
+.theme-tech .markdown-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: var(--theme-spacing-lg) 0;
+    display: block;
+    box-shadow: 0 8px 32px var(--theme-shadow);
+    transition: var(--theme-transition);
+    border: 1px solid var(--theme-border);
+}
+
+.theme-tech .markdown-preview img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px var(--theme-shadow);
+}
+
+.theme-tech .markdown-preview img:only-child {
+    margin: var(--theme-spacing-lg) auto;
+}
+
+/* 强调文本 */
+.theme-tech .markdown-preview strong {
+    color: var(--theme-primary);
+    font-weight: 700;
+}
+
+.theme-tech .markdown-preview em {
+    color: var(--theme-accent);
+    font-style: italic;
+}
+
+/* 科技特效 */
+.theme-tech .markdown-preview .highlight {
+    background: linear-gradient(120deg, rgba(0, 212, 255, 0.2) 0%, rgba(0, 255, 136, 0.2) 100%);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--theme-accent);
+}
+
+.theme-tech .markdown-preview .tech-badge {
+    display: inline-block;
+    background: var(--theme-gradient-1);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 4px;
+}
+
+/* 动画定义 */
+@keyframes glow-pulse {
+    0% { text-shadow: 0 0 20px var(--theme-glow); }
+    100% { text-shadow: 0 0 30px var(--theme-glow), 0 0 40px var(--theme-glow); }
+}
+
+@keyframes slide-right {
+    0% { width: 60px; }
+    50% { width: 100px; }
+    100% { width: 60px; }
+}
+
+@keyframes energy-wave {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .theme-tech .markdown-preview {
+        padding: var(--theme-spacing-md);
+        font-size: 15px;
+    }
+    
+    .theme-tech .markdown-preview h1 {
+        font-size: 28px;
+        margin: var(--theme-spacing-xl) 0 var(--theme-spacing-md) 0;
+    }
+    
+    .theme-tech .markdown-preview h2 {
+        font-size: 22px;
+        margin: var(--theme-spacing-lg) 0 var(--theme-spacing-sm) 0;
+    }
+    
+    .theme-tech .markdown-preview h3 {
+        font-size: 18px;
+    }
+    
+    .theme-tech .markdown-preview blockquote {
+        padding: var(--theme-spacing-md);
+        margin: var(--theme-spacing-md) 0;
+    }
+    
+    .theme-tech .markdown-preview pre {
+        padding: var(--theme-spacing-md);
+    }
+    
+    .theme-tech .markdown-preview table {
+        font-size: 14px;
+    }
+    
+    .theme-tech .markdown-preview th,
+    .theme-tech .markdown-preview td {
+        padding: 8px 12px;
+    }
+}
+
+/* 打印样式优化 */
+@media print {
+    .theme-tech .markdown-preview {
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+    }
+    
+    .theme-tech .markdown-preview::before {
+        display: none !important;
+    }
+    
+    .theme-tech .markdown-preview h1,
+    .theme-tech .markdown-preview h2,
+    .theme-tech .markdown-preview h3 {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+        text-shadow: none !important;
+    }
+    
+    .theme-tech .markdown-preview a {
+        color: black !important;
+        text-decoration: underline;
+    }
+    
+    .theme-tech .markdown-preview code,
+    .theme-tech .markdown-preview pre {
+        background: #f5f5f5 !important;
+        border-color: #cccccc !important;
+        color: black !important;
+    }
+    
+    .theme-tech .markdown-preview blockquote {
+        background: #f5f5f5 !important;
+        border-color: #cccccc !important;
+        color: #333333 !important;
+    }
+}

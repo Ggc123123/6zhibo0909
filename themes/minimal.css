@@ -1,0 +1,394 @@
+/* 简约风模板 - 清新、优雅的极简风格 */
+
+.theme-minimal {
+    /* 全局颜色方案 - 温和中性色调 */
+    --theme-primary: #2c3e50;
+    --theme-secondary: #34495e;
+    --theme-accent: #3498db;
+    --theme-text-primary: #2c3e50;
+    --theme-text-secondary: #7f8c8d;
+    --theme-text-light: #95a5a6;
+    --theme-bg-primary: #ffffff;
+    --theme-bg-secondary: #f8f9fa;
+    --theme-bg-tertiary: #e9ecef;
+    --theme-border: #dee2e6;
+    --theme-shadow: rgba(0, 0, 0, 0.08);
+    
+    /* 字体系统 */
+    --theme-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --theme-font-size-base: 17px;
+    --theme-line-height: 1.8;
+    
+    /* 间距系统 - 更宽松的间距 */
+    --theme-spacing-xs: 8px;
+    --theme-spacing-sm: 16px;
+    --theme-spacing-md: 24px;
+    --theme-spacing-lg: 32px;
+    --theme-spacing-xl: 48px;
+    --theme-spacing-2xl: 64px;
+}
+
+/* 基础样式 */
+.theme-minimal .markdown-preview {
+    font-family: var(--theme-font-family);
+    font-size: var(--theme-font-size-base);
+    line-height: var(--theme-line-height);
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-primary);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--theme-spacing-xl);
+}
+
+/* 标题样式 - 优雅简洁 */
+.theme-minimal .markdown-preview h1 {
+    color: var(--theme-primary);
+    font-size: 32px;
+    font-weight: 300;
+    margin: var(--theme-spacing-2xl) 0 var(--theme-spacing-lg) 0;
+    text-align: center;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.theme-minimal .markdown-preview h2 {
+    color: var(--theme-secondary);
+    font-size: 24px;
+    font-weight: 400;
+    margin: var(--theme-spacing-xl) 0 var(--theme-spacing-md) 0;
+    padding-bottom: var(--theme-spacing-sm);
+    border-bottom: 1px solid var(--theme-border);
+    letter-spacing: -0.01em;
+}
+
+.theme-minimal .markdown-preview h3 {
+    color: var(--theme-text-primary);
+    font-size: 20px;
+    font-weight: 500;
+    margin: var(--theme-spacing-lg) 0 var(--theme-spacing-sm) 0;
+}
+
+.theme-minimal .markdown-preview h4,
+.theme-minimal .markdown-preview h5,
+.theme-minimal .markdown-preview h6 {
+    color: var(--theme-text-primary);
+    font-weight: 600;
+    margin: var(--theme-spacing-md) 0 var(--theme-spacing-sm) 0;
+}
+
+/* 段落样式 - 舒适阅读 */
+.theme-minimal .markdown-preview p {
+    margin: var(--theme-spacing-md) 0;
+    color: var(--theme-text-primary);
+    text-align: justify;
+    text-justify: inter-ideograph;
+    letter-spacing: 0.01em;
+}
+
+/* 列表样式 - 清晰简洁 */
+.theme-minimal .markdown-preview ul,
+.theme-minimal .markdown-preview ol {
+    margin: var(--theme-spacing-md) 0;
+    padding-left: var(--theme-spacing-lg);
+}
+
+.theme-minimal .markdown-preview li {
+    margin: var(--theme-spacing-sm) 0;
+    color: var(--theme-text-primary);
+}
+
+.theme-minimal .markdown-preview ul li {
+    list-style-type: none;
+    position: relative;
+    padding-left: var(--theme-spacing-md);
+}
+
+.theme-minimal .markdown-preview ul li:before {
+    content: "•";
+    color: var(--theme-accent);
+    position: absolute;
+    left: 0;
+    opacity: 0.8;
+}
+
+.theme-minimal .markdown-preview ol li {
+    list-style-type: decimal;
+}
+
+/* 引用样式 - 优雅留白 */
+.theme-minimal .markdown-preview blockquote {
+    margin: var(--theme-spacing-lg) 0;
+    padding: var(--theme-spacing-md) var(--theme-spacing-lg);
+    background-color: var(--theme-bg-secondary);
+    border-left: 3px solid var(--theme-accent);
+    color: var(--theme-text-secondary);
+    font-style: italic;
+    border-radius: 0;
+}
+
+.theme-minimal .markdown-preview blockquote p {
+    margin: 0;
+}
+
+/* 代码样式 - 简约清爽 */
+.theme-minimal .markdown-preview code {
+    background-color: var(--theme-bg-tertiary);
+    color: var(--theme-primary);
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+    font-size: 15px;
+}
+
+.theme-minimal .markdown-preview pre {
+    background-color: var(--theme-bg-secondary);
+    border: 1px solid var(--theme-border);
+    border-radius: 6px;
+    padding: var(--theme-spacing-md);
+    margin: var(--theme-spacing-lg) 0;
+    overflow-x: auto;
+}
+
+.theme-minimal .markdown-preview pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    color: var(--theme-text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* 链接样式 - 简约优雅 */
+.theme-minimal .markdown-preview a {
+    color: var(--theme-accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.theme-minimal .markdown-preview a:hover {
+    border-bottom-color: var(--theme-accent);
+}
+
+/* 表格样式 - 简洁优雅 */
+.theme-minimal .markdown-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--theme-spacing-lg) 0;
+    border: 1px solid var(--theme-border);
+}
+
+.theme-minimal .markdown-preview th,
+.theme-minimal .markdown-preview td {
+    padding: var(--theme-spacing-sm) var(--theme-spacing-md);
+    border: 1px solid var(--theme-border);
+    text-align: left;
+}
+
+.theme-minimal .markdown-preview th {
+    background-color: var(--theme-bg-secondary);
+    color: var(--theme-text-primary);
+    font-weight: 600;
+}
+
+.theme-minimal .markdown-preview tr:nth-child(even) {
+    background-color: var(--theme-bg-secondary);
+}
+
+.theme-minimal .markdown-preview tr:hover {
+    background-color: var(--theme-bg-tertiary);
+}
+
+/* 水平线样式 - 简约优雅 */
+.theme-minimal .markdown-preview hr {
+    border: none;
+    height: 1px;
+    background-color: var(--theme-border);
+    margin: var(--theme-spacing-2xl) 0;
+}
+
+/* 图片样式 - 简约清新 */
+.theme-minimal .markdown-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: var(--theme-spacing-lg) 0;
+    display: block;
+    box-shadow: 0 2px 8px var(--theme-shadow);
+}
+
+.theme-minimal .markdown-preview img:only-child {
+    margin: var(--theme-spacing-lg) auto;
+}
+
+/* 强调文本 */
+.theme-minimal .markdown-preview strong {
+    color: var(--theme-primary);
+    font-weight: 600;
+}
+
+.theme-minimal .markdown-preview em {
+    color: var(--theme-secondary);
+    font-style: italic;
+}
+
+/* 简约特效 */
+.theme-minimal .markdown-preview .highlight {
+    background-color: #fff3cd;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.theme-minimal .markdown-preview .info-box {
+    background-color: #e3f2fd;
+    border-left: 4px solid var(--theme-accent);
+    padding: var(--theme-spacing-md);
+    margin: var(--theme-spacing-md) 0;
+    border-radius: 0;
+}
+
+.theme-minimal .markdown-preview .success-box {
+    background-color: #e8f5e8;
+    border-left: 4px solid #27ae60;
+    padding: var(--theme-spacing-md);
+    margin: var(--theme-spacing-md) 0;
+    border-radius: 0;
+}
+
+.theme-minimal .markdown-preview .warning-box {
+    background-color: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: var(--theme-spacing-md);
+    margin: var(--theme-spacing-md) 0;
+    border-radius: 0;
+}
+
+/* 特殊元素 - 简约设计 */
+.theme-minimal .markdown-preview .tag {
+    display: inline-block;
+    background-color: var(--theme-bg-tertiary);
+    color: var(--theme-text-secondary);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    margin: 0 4px;
+}
+
+.theme-minimal .markdown-preview .callout {
+    padding: var(--theme-spacing-md);
+    margin: var(--theme-spacing-md) 0;
+    background-color: var(--theme-bg-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--theme-border);
+}
+
+.theme-minimal .markdown-preview .callout-title {
+    font-weight: 600;
+    color: var(--theme-primary);
+    margin-bottom: var(--theme-spacing-sm);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .theme-minimal .markdown-preview {
+        padding: var(--theme-spacing-md);
+        font-size: 16px;
+        max-width: 100%;
+    }
+    
+    .theme-minimal .markdown-preview h1 {
+        font-size: 28px;
+        margin: var(--theme-spacing-xl) 0 var(--theme-spacing-md) 0;
+    }
+    
+    .theme-minimal .markdown-preview h2 {
+        font-size: 22px;
+        margin: var(--theme-spacing-lg) 0 var(--theme-spacing-sm) 0;
+    }
+    
+    .theme-minimal .markdown-preview h3 {
+        font-size: 18px;
+    }
+    
+    .theme-minimal .markdown-preview blockquote {
+        padding: var(--theme-spacing-sm) var(--theme-spacing-md);
+        margin: var(--theme-spacing-md) 0;
+    }
+    
+    .theme-minimal .markdown-preview pre {
+        padding: var(--theme-spacing-sm);
+        margin: var(--theme-spacing-md) 0;
+    }
+    
+    .theme-minimal .markdown-preview table {
+        font-size: 14px;
+    }
+    
+    .theme-minimal .markdown-preview th,
+    .theme-minimal .markdown-preview td {
+        padding: 8px 12px;
+    }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1200px) {
+    .theme-minimal .markdown-preview {
+        max-width: 900px;
+        padding: var(--theme-spacing-2xl);
+        font-size: 18px;
+    }
+    
+    .theme-minimal .markdown-preview h1 {
+        font-size: 36px;
+    }
+    
+    .theme-minimal .markdown-preview h2 {
+        font-size: 28px;
+    }
+    
+    .theme-minimal .markdown-preview h3 {
+        font-size: 22px;
+    }
+}
+
+/* 打印样式优化 */
+@media print {
+    .theme-minimal .markdown-preview {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        color: black !important;
+    }
+    
+    .theme-minimal .markdown-preview h1,
+    .theme-minimal .markdown-preview h2,
+    .theme-minimal .markdown-preview h3 {
+        color: black !important;
+        border-color: black !important;
+    }
+    
+    .theme-minimal .markdown-preview a {
+        color: black !important;
+        text-decoration: underline;
+    }
+    
+    .theme-minimal .markdown-preview code,
+    .theme-minimal .markdown-preview pre {
+        background: #f5f5f5 !important;
+        border-color: #cccccc !important;
+        color: black !important;
+    }
+    
+    .theme-minimal .markdown-preview blockquote {
+        background: #f5f5f5 !important;
+        border-color: black !important;
+        color: #333333 !important;
+    }
+    
+    .theme-minimal .markdown-preview img {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+}

@@ -1,0 +1,315 @@
+/**
+ * News Theme CSS
+ * Modern news/magazine style with attention-grabbing headlines
+ */
+
+.theme-news {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #f8f9fa;
+}
+
+.theme-news h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 20px 0 16px 0;
+    line-height: 1.2;
+    border-bottom: 3px solid #dc3545;
+    padding-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.theme-news h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #495057;
+    margin: 18px 0 12px 0;
+    line-height: 1.3;
+    border-left: 4px solid #dc3545;
+    padding-left: 12px;
+}
+
+.theme-news h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #6c757d;
+    margin: 16px 0 8px 0;
+    line-height: 1.4;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 4px;
+}
+
+.theme-news h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6c757d;
+    margin: 14px 0 6px 0;
+    line-height: 1.4;
+}
+
+.theme-news p {
+    font-size: 16px;
+    margin: 12px 0;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.theme-news p:first-child {
+    font-size: 18px;
+    font-weight: 400;
+    color: #343a40;
+    line-height: 1.7;
+}
+
+.theme-news ul, .theme-news ol {
+    font-size: 16px;
+    margin: 12px 0;
+    padding-left: 24px;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.theme-news li {
+    font-size: 16px;
+    margin: 6px 0;
+    line-height: 1.6;
+    color: #495057;
+}
+
+.theme-news blockquote {
+    font-size: 16px;
+    margin: 16px 0;
+    padding: 16px 20px;
+    border-left: 4px solid #dc3545;
+    background-color: #f8d7da;
+    color: #721c24;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.theme-news code {
+    font-size: 13px;
+    background-color: #e9ecef;
+    color: #495057;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    border: 1px solid #ced4da;
+}
+
+.theme-news pre {
+    font-size: 13px;
+    background-color: #f8f9fa;
+    color: #495057;
+    padding: 12px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid #dee2e6;
+    line-height: 1.4;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.theme-news pre code {
+    background: none;
+    padding: 0;
+    border: none;
+    color: #495057;
+}
+
+.theme-news strong {
+    font-weight: 700;
+    color: #212529;
+}
+
+.theme-news em {
+    font-style: italic;
+    color: #495057;
+}
+
+.theme-news a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 1px dotted transparent;
+    transition: border-color 0.2s;
+}
+
+.theme-news a:hover {
+    color: #0056b3;
+    text-decoration: none;
+    border-bottom-color: #007bff;
+}
+
+.theme-news table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    border: 1px solid #dee2e6;
+    font-size: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.theme-news th {
+    background-color: #dc3545;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 2px solid #a71e2a;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.theme-news td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #dee2e6;
+    color: #495057;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.theme-news tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.theme-news tr:hover {
+    background-color: #fff5f5;
+}
+
+/* News-specific elements */
+.theme-news .byline {
+    font-size: 14px;
+    color: #6c757d;
+    margin: 8px 0 16px 0;
+    font-style: italic;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+}
+
+.theme-news .dateline {
+    font-size: 13px;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 4px 0;
+}
+
+.theme-news .lead {
+    font-size: 18px;
+    font-weight: 400;
+    color: #343a40;
+    line-height: 1.7;
+    margin: 16px 0;
+    padding: 16px;
+    background-color: #e9ecef;
+    border-left: 4px solid #dc3545;
+    border-radius: 4px;
+}
+
+.theme-news .pullquote {
+    font-size: 20px;
+    font-weight: 700;
+    color: #dc3545;
+    margin: 24px 0;
+    padding: 16px;
+    border: 2px solid #dc3545;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.theme-news .caption {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 8px 0;
+    text-align: center;
+    font-style: italic;
+}
+
+.theme-news .breaking-news {
+    background-color: #dc3545;
+    color: #ffffff;
+    padding: 8px 16px;
+    margin: 16px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.theme-news .featured {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 4px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.theme-news .math-display {
+    text-align: center;
+    margin: 16px 0;
+    overflow-x: auto;
+    background-color: #f8f9fa;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.theme-news .math-inline {
+    display: inline-block;
+    margin: 0 2px;
+    vertical-align: middle;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .theme-news {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    
+    .theme-news h1 {
+        font-size: 24px;
+    }
+    
+    .theme-news h2 {
+        font-size: 20px;
+    }
+    
+    .theme-news h3 {
+        font-size: 17px;
+    }
+    
+    .theme-news p, .theme-news ul, .theme-news ol {
+        font-size: 15px;
+    }
+    
+    .theme-news .lead {
+        font-size: 16px;
+    }
+}
+
+/* Print optimization */
+@media print {
+    .theme-news {
+        color: black;
+        background: white;
+    }
+    
+    .theme-news a {
+        color: black;
+        text-decoration: underline;
+    }
+    
+    .theme-news .breaking-news {
+        background: #f0f0f0;
+        color: black;
+        border: 1px solid black;
+    }
+}

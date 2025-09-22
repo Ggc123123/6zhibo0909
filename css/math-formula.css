@@ -1,0 +1,430 @@
+/**
+ * Math Formula Support CSS Styles
+ * Styling for mathematical formula editor and display
+ */
+
+/* Math Formula Container */
+.math-formula-container {
+    margin: 16px 0;
+}
+
+/* Math Formula Editor */
+.math-formula-editor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    display: none;
+    overflow-y: auto;
+}
+
+.math-editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+    background: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+.math-editor-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.math-editor-header .close-editor {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.math-editor-header .close-editor:hover {
+    background: #e9ecef;
+    color: #333;
+}
+
+.math-editor-content {
+    padding: 20px;
+}
+
+.math-editor-tabs {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    color: #333;
+    background: #f8f9fa;
+}
+
+.tab-btn.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+    font-weight: 500;
+}
+
+.math-editor-body {
+    min-height: 300px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content p {
+    margin: 0 0 12px 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.tab-content code {
+    background: #f1f3f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 12px;
+}
+
+.formula-input {
+    width: 100%;
+    min-height: 80px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 13px;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+.formula-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.formula-preview {
+    min-height: 60px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    background: #f8f9fa;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.formula-preview:empty::before {
+    content: '公式预览';
+    color: #999;
+    font-size: 14px;
+}
+
+.formula-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.formula-actions button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.formula-actions .insert-formula {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.formula-actions .insert-formula:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+.formula-actions .clear-formula {
+    background: #6c757d;
+    color: white;
+    border-color: #6c757d;
+}
+
+.formula-actions .clear-formula:hover {
+    background: #545b62;
+    border-color: #545b62;
+}
+
+/* Formula Templates */
+.formula-templates {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.template-category {
+    margin-bottom: 24px;
+}
+
+.template-category h4 {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.template-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.template-buttons button {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    background: white;
+    transition: all 0.2s;
+    min-width: 60px;
+}
+
+.template-buttons button:hover {
+    background: #f8f9fa;
+    border-color: #007bff;
+    color: #007bff;
+}
+
+/* Math Formula Display */
+.math-display {
+    text-align: center;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.math-inline {
+    display: inline-block;
+    margin: 0 2px;
+    vertical-align: middle;
+}
+
+.math-formula-fallback {
+    margin: 16px 0;
+}
+
+/* Math Formula Button */
+.math-formula-btn {
+    margin-left: 8px;
+}
+
+/* MathJax Custom Styles */
+.MathJax {
+    font-family: 'STIX Two Text', 'Times New Roman', serif !important;
+}
+
+.MathJax_Display {
+    margin: 16px 0 !important;
+}
+
+.MathJax_SVG {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .math-formula-editor {
+        width: 95%;
+        max-height: 90vh;
+    }
+    
+    .math-editor-content {
+        padding: 16px;
+    }
+    
+    .template-buttons {
+        gap: 6px;
+    }
+    
+    .template-buttons button {
+        padding: 4px 8px;
+        font-size: 11px;
+        min-width: 50px;
+    }
+    
+    .formula-actions {
+        flex-direction: column;
+    }
+    
+    .formula-actions button {
+        width: 100%;
+    }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+    .math-formula-editor {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .math-editor-header {
+        background: #1a202c;
+        border-color: #4a5568;
+    }
+    
+    .math-editor-header h3 {
+        color: #e2e8f0;
+    }
+    
+    .tab-btn {
+        color: #a0aec0;
+    }
+    
+    .tab-btn:hover {
+        color: #e2e8f0;
+        background: #2d3748;
+    }
+    
+    .tab-btn.active {
+        color: #63b3ed;
+        border-color: #63b3ed;
+    }
+    
+    .formula-input {
+        background: #1a202c;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .formula-preview {
+        background: #1a202c;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .template-category h4 {
+        color: #e2e8f0;
+    }
+    
+    .template-buttons button {
+        background: #2d3748;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+    
+    .template-buttons button:hover {
+        background: #4a5568;
+        border-color: #63b3ed;
+        color: #63b3ed;
+    }
+}
+
+/* Loading State */
+.math-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: mathSpin 1s linear infinite;
+    margin: 0 8px;
+}
+
+@keyframes mathSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error States */
+.math-error {
+    color: #dc3545;
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+/* Success States */
+.math-success {
+    color: #28a745;
+    background: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+/* Accessibility */
+.math-formula-editor:focus-within {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+.math-formula-editor[aria-hidden="true"] {
+    display: none;
+}
+
+.math-formula-editor[aria-hidden="false"] {
+    display: block;
+}
+
+/* Print Styles */
+@media print {
+    .math-formula-editor {
+        display: none !important;
+    }
+    
+    .math-formula-fallback {
+        display: none !important;
+    }
+    
+    .MathJax {
+        color: black !important;
+    }
+}

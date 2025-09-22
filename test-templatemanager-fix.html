@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TemplateManager Fix Test</title>
+</head>
+<body>
+    <h1>TemplateManager Fix Test</h1>
+    <div id="test-results"></div>
+    
+    <!-- Dependencies -->
+    <script src="lib/marked.js"></script>
+    <script src="lib/highlight.js"></script>
+    <script src="js/css-inline-engine.js"></script>
+    <script src="js/template-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/error-detector.js"></script>
+    
+    <script>
+        // Test function
+        function runTest() {
+            console.log('=== Testing TemplateManager Fix ===');
+            
+            // Wait for everything to load
+            setTimeout(() => {
+                const results = document.getElementById('test-results');
+                let html = '<h2>Test Results:</h2>';
+                
+                // Check markdownFormatter
+                if (typeof window.markdownFormatter !== 'undefined') {
+                    html += '<p>✅ markdownFormatter exists</p>';
+                    
+                    if (window.markdownFormatter.templateManager) {
+                        html += '<p>✅ templateManager exists inside markdownFormatter</p>';
+                        html += '<p>✅ TemplateManager is properly initialized</p>';
+                    } else {
+                        html += '<p>❌ templateManager missing inside markdownFormatter</p>';
+                    }
+                } else {
+                    html += '<p>❌ markdownFormatter not found</p>';
+                }
+                
+                // Check global templateManager (should not exist)
+                if (typeof window.templateManager !== 'undefined') {
+                    html += '<p>⚠️ Global templateManager exists (this is not expected)</p>';
+                } else {
+                    html += '<p>✅ No global templateManager (expected)</p>';
+                }
+                
+                results.innerHTML = html;
+                
+                // Run error detector
+                if (typeof window.errorDetector !== 'undefined') {
+                    window.errorDetector.runDiagnostics();
+                }
+            }, 1000);
+        }
+        
+        // Start test when page loads
+        window.addEventListener('load', runTest);
+    </script>
+</body>
+</html>

@@ -6,6 +6,10 @@
     <title>Markdown to WeChat Formatter</title>
     <meta name="description" content="A clean, simple tool to convert Markdown to WeChat-compatible HTML">
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/highlight-themes.css">
+    <link rel="stylesheet" href="css/table-enhancement.css">
+    <link rel="stylesheet" href="css/math-formula.css">
+    <link rel="stylesheet" href="css/style-customizer.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +76,12 @@ Or import a .md file to begin.
                         Copy HTML
                     </button>
                 </div>
+                
+                <!-- Template Selector -->
+                <div class="template-section">
+                    <div id="templateSelector"></div>
+                </div>
+                
                 <div class="preview-container">
                     <div id="markdownPreview" class="markdown-preview">
                         <div class="preview-placeholder">
@@ -97,7 +107,17 @@ Or import a .md file to begin.
     </div>
 
     <!-- Dependencies -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="lib/marked.js"></script>
+    <script src="lib/highlight.js"></script>
+    <script src="js/css-inline-engine.js"></script>
+    <script src="js/template-manager.js"></script>
+    <script src="js/table-enhancer.js"></script>
+    <script src="js/math-formula-support.js"></script>
+    <script src="js/style-customizer.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/bug-fixer.js"></script>
+    <script src="js/mvp-tester.js"></script>
+    <script src="js/compatibility-tester.js"></script>
+    <script src="js/error-detector.js"></script>
 </body>
 </html>

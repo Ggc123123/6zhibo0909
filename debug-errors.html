@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Debug Test</title>
+</head>
+<body>
+    <h1>Error Debug Test</h1>
+    <div id="test-results"></div>
+    <button onclick="testErrors()">Test Errors</button>
+    
+    <!-- Dependencies -->
+    <script src="lib/marked.js"></script>
+    <script src="lib/highlight.js"></script>
+    <script src="js/css-inline-engine.js"></script>
+    <script src="js/template-manager.js"></script>
+    <script src="js/table-enhancer.js"></script>
+    <script src="js/math-formula-support.js"></script>
+    <script src="js/style-customizer.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bug-fixer.js"></script>
+    <script src="js/error-detector.js"></script>
+    
+    <script>
+        function testErrors() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = '<h2>Testing Error Sources...</h2>';
+            
+            // Test 1: Check if all required modules are loaded
+            results.innerHTML += '<h3>Module Loading Status:</h3>';
+            const modules = ['marked', 'hljs', 'CSSInlineEngine', 'TemplateManager', 'TableEnhancer', 'MathFormulaSupport', 'StyleCustomizer'];
+            modules.forEach(module => {
+                const status = typeof window[module] !== 'undefined' ? '✅' : '❌';
+                results.innerHTML += `<p>${status} ${module}</p>`;
+            });
+            
+            // Test 2: Check markdownFormatter initialization
+            results.innerHTML += '<h3>MarkdownFormatter Status:</h3>';
+            if (typeof window.markdownFormatter !== 'undefined') {
+                results.innerHTML += '<p>✅ markdownFormatter exists</p>';
+                if (window.markdownFormatter.templateManager) {
+                    results.innerHTML += '<p>✅ templateManager exists</p>';
+                } else {
+                    results.innerHTML += '<p>❌ templateManager missing</p>';
+                }
+            } else {
+                results.innerHTML += '<p>❌ markdownFormatter missing</p>';
+            }
+            
+            // Test 3: Check for any errors that might be occurring
+            results.innerHTML += '<h3>Error Monitoring:</h3>';
+            let errorCount = 0;
+            
+            // Monitor errors for 5 seconds
+            const originalErrorHandler = window.onerror;
+            window.onerror = function(message, source, lineno, colno, error) {
+                errorCount++;
+                results.innerHTML += `<p style="color: red;">Error ${errorCount}: ${message}</p>`;
+                results.innerHTML += `<p style="color: orange;">Source: ${source}:${lineno}:${colno}</p>`;
+                if (originalErrorHandler) {
+                    originalErrorHandler.apply(this, arguments);
+                }
+            };
+            
+            setTimeout(() => {
+                results.innerHTML += `<p>Total errors captured: ${errorCount}</p>`;
+                window.onerror = originalErrorHandler;
+            }, 5000);
+            
+            // Test 4: Try to trigger a preview update
+            results.innerHTML += '<h3>Testing Preview Update:</h3>';
+            if (typeof window.markdownFormatter !== 'undefined') {
+                try {
+                    window.markdownFormatter.updatePreview();
+                    results.innerHTML += '<p>✅ Preview update successful</p>';
+                } catch (e) {
+                    results.innerHTML += `<p style="color: red;">Preview update failed: ${e.message}</p>`;
+                }
+            }
+        }
+        
+        // Auto-run test when page loads
+        window.addEventListener('load', () => {
+            setTimeout(testErrors, 1000);
+        });
+    </script>
+</body>
+</html>

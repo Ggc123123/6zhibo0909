@@ -8,6 +8,11 @@ class MarkdownFormatter {
         this.initializeElements();
         this.setupEventListeners();
         this.initializeMarkdownParser();
+        this.initializeTemplateManager();
+        this.initializeCSSInlineEngine();
+        this.initializeHighlightJS();
+        this.initializeTableEnhancer();
+        this.initializeMathFormulaSupport();
         this.setupKeyboardShortcuts();
         this.loadSampleContent();
     }
@@ -18,6 +23,7 @@ class MarkdownFormatter {
         this.importBtn = document.getElementById('importBtn');
         this.fileInput = document.getElementById('fileInput');
         this.copyBtn = document.getElementById('copyBtn');
+        this.templateSelector = document.getElementById('templateSelector');
         
         // State
         this.isProcessing = false;
@@ -66,7 +72,67 @@ class MarkdownFormatter {
         }
     }
 
-    setupKeyboardShortcuts() {
+    initializeTemplateManager() {
+        if (typeof TemplateManager !== 'undefined') {
+            this.templateManager = new TemplateManager();
+            
+            // Create and add template selector to DOM
+            if (this.templateSelector) {
+                const selectorElement = this.templateManager.createTemplateSelector();
+                this.templateSelector.appendChild(selectorElement);
+                
+                // Update UI
+                this.templateManager.updateTemplateUI();
+            }
+        } else {
+            console.warn('TemplateManager not loaded');
+        }
+    }
+
+    initializeCSSInlineEngine() {
+        if (typeof CSSInlineEngine !== 'undefined') {
+            this.cssInlineEngine = new CSSInlineEngine();
+        } else {
+            console.warn('CSSInlineEngine not loaded');
+        }
+    }
+
+    initializeHighlightJS() {
+        if (typeof hljs !== 'undefined') {
+            // Configure highlight.js
+            hljs.configure({
+                languages: ['javascript', 'python', 'java', 'cpp', 'c', 'css', 'html', 'json', 'xml', 'sql', 'bash', 'markdown']
+            });
+            
+            console.log('Highlight.js initialized with languages:', ['javascript', 'python', 'java', 'cpp', 'c', 'css', 'html', 'json', 'xml', 'sql', 'bash', 'markdown']);
+        } else {
+            console.warn('Highlight.js not loaded');
+        }
+    }
+
+    initializeTableEnhancer() {
+        if (typeof TableEnhancer !== 'undefined') {
+            this.tableEnhancer = new TableEnhancer();
+            console.log('TableEnhancer initialized');
+        } else {
+            console.warn('TableEnhancer not loaded');
+        }
+    }
+
+    initializeMathFormulaSupport() {
+        if (typeof MathFormulaSupport !== 'undefined') {
+            this.mathFormulaSupport = new MathFormulaSupport();
+            this.mathFormulaSupport.initialize().then(() => {
+                console.log('MathFormulaSupport initialized');
+            }).catch(error => {
+                console.warn('MathFormulaSupport initialization failed:', error);
+            });
+        } else {
+            console.warn('MathFormulaSupport not loaded');
+        }
+    }
+
+  setupKeyboardShortcuts() {
         document.addEventListener('keydown', (e) => {
             // Ctrl/Cmd + S: Copy HTML
             if ((e.ctrlKey || e.metaKey) && e.key === 's') {
@@ -84,6 +150,29 @@ class MarkdownFormatter {
             if ((e.ctrlKey || e.metaKey) && e.key === 'd') {
                 e.preventDefault();
                 this.toggleFocus();
+            }
+            
+            // Ctrl/Cmd + 1-7: Switch templates
+            if ((e.ctrlKey || e.metaKey) && e.key >= '1' && e.key <= '7') {
+                e.preventDefault();
+                const templateIndex = parseInt(e.key) - 1;
+                const templates = this.templateManager?.getAllTemplates() || [];
+                if (templates[templateIndex]) {
+                    // This is a bit hacky, but we need to find the template ID
+                    const templateMap = {
+                        0: 'anthropic',
+                        1: 'neizi', 
+                        2: 'tech',
+                        3: 'minimal',
+                        4: 'academic',
+                        5: 'news',
+                        6: 'blog'
+                    };
+                    const templateId = templateMap[templateIndex];
+                    if (templateId && this.templateManager) {
+                        this.templateManager.handleTemplateChange(templateId);
+                    }
+                }
             }
         });
     }
@@ -120,6 +209,7 @@ This is a **clean**, simple tool for converting Markdown to WeChat-ready HTML.
 - **File import** - Drag and drop or click to import .md files
 - **Clean formatting** - Optimized for WeChat Official Account
 - **Copy HTML** - One-click copy with inline styles
+- **Math formulas** - Support for LaTeX mathematical expressions
 
 ## Typography Examples
 
@@ -153,11 +243,32 @@ function greeting(name) {
 
 ---
 
+## Mathematical Formulas
+
+### Inline Math
+The famous equation $E=mc^2$ shows the relationship between mass and energy.
+
+### Block Math
+The quadratic formula is:
+$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$
+
+### More Complex Formms
+Euler's identity: $e^{i\\pi} + 1 = 0$
+
+The Gaussian integral:
+$$\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$$
+
+### Greek Letters and Symbols
+Common Greek letters: $\\alpha, \\beta, \\gamma, \\delta, \\pi, \\sigma, \\theta, \\lambda$
+
+---
+
 ## Keyboard Shortcuts
 
 - \`Ctrl/Cmd + S\`: Copy formatted HTML
 - \`Ctrl/Cmd + O\`: Import file
 - \`Ctrl/Cmd + D\`: Toggle focus
+- \`Ctrl/Cmd + 1-7\`: Switch templates (Anthropic, 内资风, 科技感, 简约风, 学术风, 新闻风, 个人博客)
 
 Start typing or import a Markdown file to begin!`;
 
@@ -184,8 +295,39 @@ Start typing or import a Markdown file to begin!`;
                 htmlContent = this.fallbackMarkdownParse(markdownText);
             }
 
+            // Apply syntax highlighting to code blocks
+            htmlContent = this.applySyntaxHighlighting(htmlContent);
+
+            // Apply table enhancement if available
+            if (this.tableEnhancer) {
+                htmlContent = this.tableEnhancer.enhanceTables(htmlContent, {
+                    style: 'modern',
+                    enableInteractivity: true,
+                    enableSearch: false,
+                    enablePagination: false,
+                    enableExport: false,
+                    enableColumnToggle: false,
+                    striped: true,
+                    bordered: false,
+                    hover: true,
+                    compact: false
+                });
+            }
+
+            // Apply math formula processing if available
+            if (this.mathFormulaSupport && this.mathFormulaSupport.mathJaxLoaded) {
+                htmlContent = this.mathFormulaSupport.processMathFormulas(htmlContent);
+            }
+
             this.preview.innerHTML = htmlContent;
             this.preview.classList.remove('preview-placeholder');
+            
+            // Render math formulas after DOM update
+            if (this.mathFormulaSupport && this.mathFormulaSupport.mathJaxLoaded) {
+                setTimeout(() => {
+                    this.mathFormulaSupport.renderFormulas(this.preview);
+                }, 100);
+            }
             
         } catch (error) {
             console.error('Markdown parsing error:', error);
@@ -233,6 +375,125 @@ Start typing or import a Markdown file to begin!`;
                 <p>Rendering error: ${message}</p>
             </div>
         `;
+    }
+
+    applySyntaxHighlighting(htmlContent) {
+        if (typeof hljs === 'undefined') {
+            return htmlContent;
+        }
+
+        // Create a temporary div to parse the HTML
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = htmlContent;
+
+        // Find all code blocks
+        const codeBlocks = tempDiv.querySelectorAll('pre code');
+        codeBlocks.forEach((codeBlock) => {
+            const preElement = codeBlock.parentElement;
+            
+            // Get language from class if available
+            let language = '';
+            const classMatch = codeBlock.className.match(/language-(\w+)/);
+            if (classMatch) {
+                language = classMatch[1];
+            }
+
+            // Remove existing hljs classes
+            codeBlock.className = codeBlock.className.replace(/hljs-\w+/g, '').trim();
+
+            try {
+                // Apply syntax highlighting
+                if (language && hljs.getLanguage(language)) {
+                    const result = hljs.highlight(codeBlock.textContent, {
+                        language: language,
+                        ignoreIllegals: true
+                    });
+                    codeBlock.innerHTML = result.value;
+                    codeBlock.className += ` language-${language}`;
+                } else {
+                    // Auto-detect language
+                    const result = hljs.highlightAuto(codeBlock.textContent);
+                    codeBlock.innerHTML = result.value;
+                    if (result.language) {
+                        codeBlock.className += ` language-${result.language}`;
+                    }
+                }
+
+                // Add hljs class for styling
+                codeBlock.classList.add('hljs');
+                
+                // Add language label if language is detected
+                if (language || (result && result.language)) {
+                    const detectedLang = language || result.language;
+                    const langLabel = document.createElement('div');
+                    langLabel.className = 'code-language';
+                    langLabel.textContent = detectedLang.toUpperCase();
+                    preElement.style.position = 'relative';
+                    preElement.appendChild(langLabel);
+                }
+
+                // Add copy button
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'code-copy-btn';
+                copyBtn.innerHTML = 'Copy';
+                copyBtn.onclick = (e) => {
+                    e.preventDefault();
+                    this.copyCode(codeBlock.textContent, copyBtn);
+                };
+                preElement.style.position = 'relative';
+                preElement.appendChild(copyBtn);
+
+            } catch (error) {
+                console.warn('Syntax highlighting error:', error);
+                // Keep original code if highlighting fails
+                codeBlock.classList.add('hljs');
+            }
+        });
+
+        return tempDiv.innerHTML;
+    }
+
+    copyCode(codeText, button) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = 'Copied!';
+                button.style.background = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy code:', err);
+                this.showMessage('Failed to copy code', 'error');
+            });
+        } else {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = codeText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-999999px';
+            textArea.style.top = '-999999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                const originalText = button.innerHTML;
+                button.innerHTML = 'Copied!';
+                button.style.background = '#10b981';
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = '';
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy code:', err);
+                this.showMessage('Failed to copy code', 'error');
+            }
+
+            document.body.removeChild(textArea);
+        }
     }
 
     handleFileImport(event) {
@@ -300,16 +561,45 @@ Start typing or import a Markdown file to begin!`;
 
         try {
             // Get HTML content
-            const htmlContent = this.preview.innerHTML;
+            let htmlContent = this.preview.innerHTML;
             
             if (!htmlContent || this.preview.querySelector('.preview-placeholder')) {
                 this.showMessage('No content to copy', 'warning');
                 return;
             }
 
+            // Apply template styles if available
+            if (this.templateManager) {
+                htmlContent = await this.templateManager.applyTemplateStyles(htmlContent);
+            }
+
+            // Apply table enhancement for copied content (with full features)
+            if (this.tableEnhancer) {
+                htmlContent = this.tableEnhancer.enhanceTables(htmlContent, {
+                    style: 'modern',
+                    enableInteractivity: true,
+                    enableSearch: true,
+                    enablePagination: true,
+                    enableExport: true,
+                    enableColumnToggle: true,
+                    striped: true,
+                    bordered: false,
+                    hover: true,
+                    compact: false
+                });
+            }
+
+            // Apply math formula processing for copied content
+            if (this.mathFormulaSupport && this.mathFormulaSupport.mathJaxLoaded) {
+                htmlContent = this.mathFormulaSupport.processMathFormulas(htmlContent);
+            }
+
             // Apply inline styles for WeChat compatibility
-            const styledHtml = this.applyInlineStyles(htmlContent);
-            
+            let styledHtml = htmlContent;
+            if (this.cssInlineEngine) {
+                styledHtml = this.cssInlineEngine.processHTMLString(htmlContent);
+            }
+
             // Copy to clipboard
             await navigator.clipboard.write([
                 new ClipboardItem({
@@ -509,19 +799,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Error handling for uncaught errors
 window.addEventListener('error', (e) => {
-    console.error('Global error:', e.error);
+    console.error('Main.js Global error:', e.error);
+    console.error('Main.js Error details:', {
+        message: e.message,
+        filename: e.filename,
+        lineno: e.lineno,
+        colno: e.colno,
+        stack: e.error?.stack
+    });
+    
+    // TEMPORARY: Disable error message display to identify source
+    console.log('MAIN.JS ERROR: Would show message - but disabled for debugging');
     
     // Show user-friendly error message
-    if (window.markdownFormatter) {
-        window.markdownFormatter.showMessage('An error occurred. Please refresh the page.', 'error');
-    }
+    // if (window.markdownFormatter && typeof window.markdownFormatter.showMessage === 'function') {
+    //     window.markdownFormatter.showMessage('An error occurred. Please refresh the page.', 'error');
+    // } else {
+    //     // Fallback to alert
+    //     console.error('Application error occurred. Please refresh the page.');
+    // }
 });
 
 // Handle unhandled promise rejections
 window.addEventListener('unhandledrejection', (e) => {
-    console.error('Unhandled promise rejection:', e.reason);
+    console.error('Main.js Unhandled promise rejection:', e.reason);
+    console.error('Main.js Promise rejection details:', {
+        reason: e.reason,
+        type: typeof e.reason,
+        stack: e.reason?.stack
+    });
     
-    if (window.markdownFormatter) {
-        window.markdownFormatter.showMessage('An error occurred. Please try again.', 'error');
-    }
+    // TEMPORARY: Disable error message display to identify source
+    console.log('MAIN.JS PROMISE REJECTION: Would show message - but disabled for debugging');
+    
+    // if (window.markdownFormatter && typeof window.markdownFormatter.showMessage === 'function') {
+    //     window.markdownFormatter.showMessage('An error occurred. Please try again.', 'error');
+    // } else {
+    //     // Fallback to console
+    //     console.error('Promise rejection occurred. Please try again.');
+    // }
 });

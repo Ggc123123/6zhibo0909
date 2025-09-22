@@ -566,12 +566,188 @@ input[type="file"] {
     animation: fadeIn var(--transition-normal) ease-out;
 }
 
+/* Template Selector Styles */
+.template-section {
+    padding: var(--spacing-md);
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-primary);
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.template-selector {
+    max-width: 100%;
+}
+
+.template-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.template-header h3 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.template-info {
+    flex: 1;
+    margin-left: var(--spacing-lg);
+}
+
+.template-info-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.template-preview {
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.template-details h4 {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 2px 0;
+}
+
+.template-details p {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin: 0;
+    line-height: var(--line-height-normal);
+}
+
+.template-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.template-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md) var(--spacing-sm);
+    border: 2px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+    gap: var(--spacing-xs);
+}
+
+.template-option:hover {
+    border-color: var(--color-primary);
+    background-color: var(--bg-secondary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.template-option.active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+}
+
+.template-option.active .template-name {
+    color: var(--text-inverse);
+}
+
+.template-option.loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.template-option.loading:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.template-option .template-preview {
+    font-size: 20px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.template-option .template-name {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Loading animation for template options */
+.template-option.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--border-secondary);
+    border-top: 2px solid var(--color-primary);
+    border-radius: 50%;
+    animation: template-loading 1s linear infinite;
+}
+
+@keyframes template-loading {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive design for template selector */
+@media (max-width: 768px) {
+    .template-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+    }
+    
+    .template-info {
+        margin-left: 0;
+        margin-top: var(--spacing-sm);
+    }
+    
+    .template-options {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-xs);
+    }
+    
+    .template-option {
+        padding: var(--spacing-sm);
+    }
+    
+    .template-option .template-preview {
+        font-size: 18px;
+    }
+    
+    .template-option .template-name {
+        font-size: var(--font-size-xs);
+    }
+}
+
+@media (max-width: 480px) {
+    .template-options {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Print Styles */
 @media print {
     .app-header,
     .app-footer,
     .panel-header,
-    .editor-panel {
+    .editor-panel,
+    .template-section {
         display: none;
     }
     
