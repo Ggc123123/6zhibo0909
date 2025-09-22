@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marked.js Test</title>
+</head>
+<body>
+    <h1>Testing marked.js</h1>
+    <div id="test-output"></div>
+    
+    <script src="lib/marked.js"></script>
+    <script>
+        console.log('Script loaded, checking for marked...');
+        console.log('typeof marked:', typeof marked);
+        console.log('typeof window.marked:', typeof window.marked);
+        
+        if (typeof marked !== 'undefined') {
+            try {
+                const result = marked('# Test Header');
+                console.log('marked() test result:', result);
+                document.getElementById('test-output').innerHTML = '<div style="color: green;">✅ marked.js works! Result: ' + result + '</div>';
+            } catch (e) {
+                console.error('marked() error:', e);
+                document.getElementById('test-output').innerHTML = '<div style="color: red;">❌ marked.js error: ' + e.message + '</div>';
+            }
+        } else {
+            document.getElementById('test-output').innerHTML = '<div style="color: red;">❌ marked is undefined</div>';
+        }
+    </script>
+</body>
+</html>

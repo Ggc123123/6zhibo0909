@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Marked.js Loading</title>
+</head>
+<body>
+    <h1>Testing marked.js loading</h1>
+    <div id="status">Loading...</div>
+    
+    <script src="lib/marked.js"></script>
+    <script>
+        function checkMarked() {
+            const status = document.getElementById('status');
+            
+            // Check if marked is loaded
+            if (typeof marked !== 'undefined') {
+                status.innerHTML = '<div style="color: green;">✅ marked.js is loaded!</div>';
+                
+                // Test if it works
+                try {
+                    const result = marked('# Hello World');
+                    status.innerHTML += '<div style="color: blue;">✅ marked.js works: ' + result + '</div>';
+                } catch (e) {
+                    status.innerHTML += '<div style="color: red;">❌ marked.js error: ' + e.message + '</div>';
+                }
+                
+                // Check window.marked
+                if (typeof window.marked !== 'undefined') {
+                    status.innerHTML += '<div style="color: green;">✅ window.marked is available!</div>';
+                } else {
+                    status.innerHTML += '<div style="color: red;">❌ window.marked is not available!</div>';
+                }
+            } else {
+                status.innerHTML = '<div style="color: red;">❌ marked.js is not loaded!</div>';
+            }
+            
+            // List all global variables
+            const globals = Object.keys(window);
+            const markedRelated = globals.filter(key => key.toLowerCase().includes('marked'));
+            if (markedRelated.length > 0) {
+                status.innerHTML += '<div style="color: orange;">📋 Marked-related globals: ' + markedRelated.join(', ') + '</div>';
+            }
+        }
+        
+        // Check after page load
+        window.addEventListener('load', checkMarked);
+    </script>
+</body>
+</html>

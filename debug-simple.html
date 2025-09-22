@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Debug</title>
+</head>
+<body>
+    <h1>Simple Debug Test</h1>
+    <div id="output">Loading...</div>
+    
+    <!-- Try loading marked.js -->
+    <script src="lib/marked.js"></script>
+    
+    <script>
+        window.addEventListener('load', function() {
+            const output = document.getElementById('output');
+            
+            // Check window object
+            output.innerHTML += '<p>Window properties check:</p>';
+            output.innerHTML += '<p>typeof window.marked: ' + typeof window.marked + '</p>';
+            output.innerHTML += '<p>typeof marked: ' + typeof marked + '</p>';
+            
+            // List all properties on window
+            const windowProps = Object.getOwnPropertyNames(window);
+            const markedProps = windowProps.filter(prop => prop.toLowerCase().includes('marked'));
+            output.innerHTML += '<p>Marked-related properties: ' + JSON.stringify(markedProps) + '</p>';
+            
+            // Try to access marked
+            try {
+                if (typeof marked !== 'undefined') {
+                    output.innerHTML += '<p style="color: green;">✅ marked is accessible!</p>';
+                    output.innerHTML += '<p>marked function: ' + (typeof marked === 'function' ? 'yes' : 'no') + '</p>';
+                } else {
+                    output.innerHTML += '<p style="color: red;">❌ marked is undefined</p>';
+                }
+            } catch (e) {
+                output.innerHTML += '<p style="color: red;">Error accessing marked: ' + e.message + '</p>';
+            }
+            
+            // Check if script loaded
+            const scripts = document.querySelectorAll('script');
+            output.innerHTML += '<p>Scripts found:</p>';
+            scripts.forEach((script, index) => {
+                output.innerHTML += '<p>Script ' + index + ': ' + script.src + '</p>';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marked.js Test</title>
+</head>
+<body>
+    <h1>Testing marked.js Loading</h1>
+    <div id="test-results"></div>
+    
+    <script src="lib/marked.js"></script>
+    <script>
+        function testMarked() {
+            const results = document.getElementById('test-results');
+            results.innerHTML = '<p>Testing marked.js...</p>';
+            
+            // Test 1: Check if marked exists
+            if (typeof marked !== 'undefined') {
+                results.innerHTML += '<p style="color: green;">✅ marked is defined</p>';
+                
+                // Test 2: Check if window.marked exists
+                if (typeof window.marked !== 'undefined') {
+                    results.innerHTML += '<p style="color: green;">✅ window.marked is defined</p>';
+                } else {
+                    results.innerHTML += '<p style="color: red;">❌ window.marked is undefined</p>';
+                }
+                
+                // Test 3: Check if marked function works
+                try {
+                    const testResult = marked('# Hello World');
+                    results.innerHTML += '<p style="color: green;">✅ marked() works: ' + testResult + '</p>';
+                } catch (e) {
+                    results.innerHTML += '<p style="color: red;">❌ marked() error: ' + e.message + '</p>';
+                }
+                
+                // Test 4: Check error detector
+                if (typeof ErrorDetector !== 'undefined') {
+                    const detector = new ErrorDetector();
+                    const hasMarkedError = detector.errors.some(error => error.includes('marked'));
+                    if (hasMarkedError) {
+                        results.innerHTML += '<p style="color: red;">❌ ErrorDetector still reports marked as missing</p>';
+                    } else {
+                        results.innerHTML += '<p style="color: green;">✅ ErrorDetector confirms marked is available</p>';
+                    }
+                } else {
+                    results.innerHTML += '<p style="color: orange;">⚠️ ErrorDetector not loaded yet</p>';
+                }
+            } else {
+                results.innerHTML += '<p style="color: red;">❌ marked is undefined</p>';
+            }
+            
+            // List all window properties
+            const windowProps = Object.getOwnPropertyNames(window);
+            const markedProps = windowProps.filter(prop => prop.toLowerCase().includes('marked'));
+            results.innerHTML += '<p>Marked-related properties: ' + JSON.stringify(markedProps) + '</p>';
+        }
+        
+        // Test at different times
+        window.addEventListener('load', () => {
+            setTimeout(testMarked, 100);
+            setTimeout(testMarked, 1000);
+            setTimeout(testMarked, 3000);
+        });
+    </script>
+    
+    <!-- Load error detector -->
+    <script src="js/error-detector.js"></script>
+</body>
+</html>

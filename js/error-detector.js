@@ -227,15 +227,13 @@ if (typeof document !== 'undefined') {
         setTimeout(() => {
             const errorDetector = new ErrorDetector();
             window.errorDetector = errorDetector;
-            errorDetector.runDiagnostics();
             
-            // Auto-fix if errors found
-            if (errorDetector.errors.length > 0) {
-                setTimeout(() => {
-                    errorDetector.fixCommonErrors();
-                }, 2000);
-            }
-        }, 3000);
+            // Only run diagnostics if explicitly requested (via console)
+            console.log('ErrorDetector loaded. Use window.errorDetector.runDiagnostics() to run diagnostics.');
+            
+            // Auto-fix common issues silently
+            errorDetector.fixCommonErrors();
+        }, 1000);
     });
 }
 

@@ -1,0 +1,214 @@
+/* 个人博客模板 - 温暖友好、有个性的现代设计 */
+
+.theme-blog {
+    /* 全局颜色方案 - 温暖现代色调 */
+    --theme-primary: #2c3e50;
+    --theme-secondary: #34495e;
+    --theme-accent: #e74c3c;
+    --theme-text-primary: #2c3e50;
+    --theme-text-secondary: #7f8c8d;
+    --theme-text-light: #95a5a6;
+    --theme-bg-primary: #ffffff;
+    --theme-bg-secondary: #f8f9fa;
+    --theme-bg-tertiary: #e9ecef;
+    --theme-border: #dee2e6;
+    --theme-shadow: rgba(0, 0, 0, 0.08);
+    
+    /* 字体系统 */
+    --theme-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --theme-font-size-base: 17px;
+    --theme-line-height: 1.8;
+    
+    /* 间距系统 */
+    --theme-spacing-xs: 8px;
+    --theme-spacing-sm: 12px;
+    --theme-spacing-md: 20px;
+    --theme-spacing-lg: 32px;
+    --theme-spacing-xl: 48px;
+    
+    /* 边框圆角 */
+    --theme-radius-sm: 4px;
+    --theme-radius-md: 8px;
+    --theme-radius-lg: 12px;
+    
+    /* 阴影效果 */
+    --theme-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --theme-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08);
+    --theme-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.theme-blog .markdown-preview {
+    font-family: var(--theme-font-family);
+    font-size: var(--theme-font-size-base);
+    line-height: var(--theme-line-height);
+    color: var(--theme-text-primary);
+    background-color: var(--theme-bg-primary);
+    padding: var(--theme-spacing-lg);
+    border-radius: var(--theme-radius-lg);
+    box-shadow: var(--theme-shadow-md);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.theme-blog h1,
+.theme-blog h2,
+.theme-blog h3,
+.theme-blog h4,
+.theme-blog h5,
+.theme-blog h6 {
+    color: var(--theme-primary);
+    margin-top: var(--theme-spacing-lg);
+    margin-bottom: var(--theme-spacing-md);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.theme-blog h1 {
+    font-size: 2em;
+    border-bottom: 3px solid var(--theme-accent);
+    padding-bottom: var(--theme-spacing-sm);
+}
+
+.theme-blog h2 {
+    font-size: 1.5em;
+    border-left: 4px solid var(--theme-accent);
+    padding-left: var(--theme-spacing-sm);
+}
+
+.theme-blog h3 {
+    font-size: 1.3em;
+    color: var(--theme-secondary);
+}
+
+.theme-blog p {
+    margin-bottom: var(--theme-spacing-md);
+    text-align: justify;
+}
+
+.theme-blog blockquote {
+    border-left: 4px solid var(--theme-accent);
+    margin: var(--theme-spacing-lg) 0;
+    padding: var(--theme-spacing-md) var(--theme-spacing-lg);
+    background-color: var(--theme-bg-secondary);
+    border-radius: 0 var(--theme-radius-md) var(--theme-radius-md) 0;
+    font-style: italic;
+    color: var(--theme-text-secondary);
+}
+
+.theme-blog ul,
+.theme-blog ol {
+    margin-bottom: var(--theme-spacing-md);
+    padding-left: var(--theme-spacing-lg);
+}
+
+.theme-blog li {
+    margin-bottom: var(--theme-spacing-sm);
+}
+
+.theme-blog code {
+    background-color: var(--theme-bg-tertiary);
+    padding: 2px 6px;
+    border-radius: var(--theme-radius-sm);
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.9em;
+    color: var(--theme-secondary);
+}
+
+.theme-blog pre {
+    background-color: #f8f9fa;
+    border: 1px solid var(--theme-border);
+    border-radius: var(--theme-radius-md);
+    padding: var(--theme-spacing-md);
+    overflow-x: auto;
+    margin: var(--theme-spacing-lg) 0;
+}
+
+.theme-blog pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+}
+
+.theme-blog table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--theme-spacing-lg) 0;
+    background-color: var(--theme-bg-primary);
+    border-radius: var(--theme-radius-md);
+    overflow: hidden;
+    box-shadow: var(--theme-shadow-sm);
+}
+
+.theme-blog th,
+.theme-blog td {
+    border: 1px solid var(--theme-border);
+    padding: var(--theme-spacing-sm) var(--theme-spacing-md);
+    text-align: left;
+}
+
+.theme-blog th {
+    background-color: var(--theme-accent);
+    color: white;
+    font-weight: 600;
+}
+
+.theme-blog tr:nth-child(even) {
+    background-color: var(--theme-bg-secondary);
+}
+
+.theme-blog a {
+    color: var(--theme-accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.theme-blog a:hover {
+    border-bottom-color: var(--theme-accent);
+}
+
+.theme-blog img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--theme-radius-md);
+    box-shadow: var(--theme-shadow-md);
+    margin: var(--theme-spacing-md) 0;
+}
+
+.theme-blog hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--theme-accent), transparent);
+    margin: var(--theme-spacing-xl) 0;
+}
+
+.theme-blog strong {
+    color: var(--theme-secondary);
+    font-weight: 600;
+}
+
+.theme-blog em {
+    color: var(--theme-text-secondary);
+    font-style: italic;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .theme-blog .markdown-preview {
+        padding: var(--theme-spacing-md);
+        border-radius: var(--theme-radius-md);
+    }
+    
+    .theme-blog h1 {
+        font-size: 1.8em;
+    }
+    
+    .theme-blog h2 {
+        font-size: 1.3em;
+    }
+    
+    .theme-blog h3 {
+        font-size: 1.1em;
+    }
+}
