@@ -142,14 +142,21 @@ class ErrorDetector {
             });
         }
 
-        // Display results on page if possible
-        this.displayResultsOnPage();
+        // Only display results on page if there are errors
+        if (this.errors.length > 0) {
+            this.displayResultsOnPage();
+        }
     }
 
     /**
-     * Display results on the page
+     * Display results on the page (only if explicitly requested)
      */
     displayResultsOnPage() {
+        // Only display if there are actual errors or if explicitly requested
+        if (this.errors.length === 0 && !this.showDiagnosticsPanel) {
+            return; // Don't show panel if no errors
+        }
+
         const resultsDiv = document.createElement('div');
         resultsDiv.id = 'error-diagnostics';
         resultsDiv.style.cssText = `
@@ -196,6 +203,56 @@ class ErrorDetector {
     }
 
     /**
+     * Show diagnostics panel manually
+     */
+    showDiagnostics() {
+        this.showDiagnosticsPanel = true;
+        this.displayResultsOnPage();
+    }
+
+    /**
+     * Create a hidden diagnostics button for developers
+     */
+    createDiagnosticsButton() {
+        const button = document.createElement('button');
+        button.id = 'diagnostics-trigger';
+        button.innerHTML = '🔍';
+        button.style.cssText = `
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        `;
+        
+        button.title = 'Run diagnostics (Developer tool)';
+        
+        // Show on hover
+        button.addEventListener('mouseenter', () => {
+            button.style.opacity = '0.8';
+        });
+        
+        button.addEventListener('mouseleave', () => {
+            button.style.opacity = '0.3';
+        });
+        
+        button.addEventListener('click', () => {
+            this.runDiagnostics();
+        });
+        
+        document.body.appendChild(button);
+    }
+
+    /**
      * Fix common errors automatically
      */
     fixCommonErrors() {
@@ -229,7 +286,12 @@ if (typeof document !== 'undefined') {
             window.errorDetector = errorDetector;
             
             // Only run diagnostics if explicitly requested (via console)
-            console.log('ErrorDetector loaded. Use window.errorDetector.runDiagnostics() to run diagnostics.');
+            console.log('ErrorDetector loaded. Use:');
+            console.log('  - window.errorDetector.runDiagnostics() to run diagnostics in console');
+            console.log('  - window.errorDetector.showDiagnostics() to show diagnostics panel');
+            
+            // Create a hidden diagnostics button for developers
+            errorDetector.createDiagnosticsButton();
             
             // Auto-fix common issues silently
             errorDetector.fixCommonErrors();
