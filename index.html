@@ -13,6 +13,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for mathematical formula support -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -54,8 +71,22 @@ Or import a .md file to begin.
 - Lists and tables
 - Code blocks and syntax highlighting
 - Images and links
+- Mathematical formulas: $E=mc^2$, $\int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}$
 
-> Clean, minimal formatting for WeChat"
+> Clean, minimal formatting for WeChat
+
+## Example Math Formulas
+
+Inline math: $x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}$
+
+Display math:
+$$\int_a^b f(x) dx = F(b) - F(a)$$
+
+Block matrices:
+$$\begin{pmatrix}
+a & b \\
+c & d
+\end{pmatrix}$$"
                     ></textarea>
                 </div>
             </section>

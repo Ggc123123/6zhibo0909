@@ -563,6 +563,8 @@ Start typing or import a Markdown file to begin!`;
             // Get HTML content
             let htmlContent = this.preview.innerHTML;
             
+            console.log('📋 [DEBUG] Original HTML content:', htmlContent.substring(0, 200) + '...');
+            
             if (!htmlContent || this.preview.querySelector('.preview-placeholder')) {
                 this.showMessage('No content to copy', 'warning');
                 return;
@@ -597,30 +599,254 @@ Start typing or import a Markdown file to begin!`;
             // Apply inline styles for WeChat compatibility
             let styledHtml = htmlContent;
             if (this.cssInlineEngine) {
-                styledHtml = this.cssInlineEngine.processHTMLString(htmlContent);
+                console.log('📋 [DEBUG] CSS Inline Engine available');
+                
+                try {
+                    // Get current template CSS
+                    let templateCSS = '';
+                    if (this.templateManager) {
+                        const currentTemplate = this.templateManager.getCurrentTemplate();
+                        console.log('📋 [DEBUG] Current template:', currentTemplate);
+                        if (currentTemplate && currentTemplate.cssUrl) {
+                            // Load CSS from file or get inline CSS
+                            templateCSS = this.getTemplateCSS(currentTemplate.cssUrl);
+                            console.log('📋 [DEBUG] Template CSS length:', templateCSS.length);
+                        }
+                    }
+                    
+                    // Also include main CSS styles
+                    const mainCSS = this.getMainCSS();
+                    const allCSS = mainCSS + templateCSS;
+                    console.log('📋 [DEBUG] Total CSS length:', allCSS.length);
+                    
+                    // Test with simplified CSS first - use direct selectors instead of descendant selectors
+                    const simpleCSS = `
+                        .markdown-preview { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                        h1 { color: #ff0000 !important; font-size: 28px !important; font-weight: bold !important; border: 2px solid #ff0000 !important; }
+                        h2 { color: #00ff00 !important; font-size: 24px !important; font-weight: bold !important; border: 2px solid #00ff00 !important; }
+                        h3 { color: #0000ff !important; font-size: 20px !important; font-weight: bold !important; border: 2px solid #0000ff !important; }
+                        p { color: #333333 !important; margin-bottom: 1em !important; font-size: 16px !important; }
+                        strong { color: #ff6600 !important; font-weight: bold !important; background-color: yellow !important; }
+                        em { color: #9900ff !important; font-style: italic !important; text-decoration: underline !important; }
+                    `;
+                    
+                    console.log('📋 [DEBUG] CSS to apply:', simpleCSS);
+                    // Wrap HTML in markdown-preview container before processing
+                    const wrappedHtml = `<div class="markdown-preview">${htmlContent}</div>`;
+                    console.log('🔄 [DEBUG] *** NEW VERSION - Wrapped HTML:', wrappedHtml.substring(0, 200) + '...');
+                    
+                    styledHtml = this.cssInlineEngine.processHTMLString(wrappedHtml, simpleCSS);
+                    console.log('📋 [DEBUG] Styled HTML result:', styledHtml.substring(0, 500) + '...');
+                    console.log('📋 [DEBUG] Checking if styles applied...');
+                    
+                    // Check if styles were applied by looking for style attributes
+                    if (styledHtml.includes('style=')) {
+                        console.log('✅ [DEBUG] Styles were applied!');
+                    } else {
+                        console.log('❌ [DEBUG] No styles were applied!');
+                    }
+                } catch (cssError) {
+                    console.error('📋 [DEBUG] CSS processing error:', cssError);
+                    // If CSS processing fails, use original HTML
+                    styledHtml = htmlContent;
+                }
+            } else {
+                console.log('📋 [DEBUG] CSS Inline Engine NOT available - using original HTML');
+                styledHtml = htmlContent;
             }
 
-            // Copy to clipboard
-            await navigator.clipboard.write([
-                new ClipboardItem({
-                    'text/html': new Blob([styledHtml], { type: 'text/html' }),
-                    'text/plain': new Blob([this.extractTextContent(htmlContent)], { type: 'text/plain' })
-                })
-            ]);
-
-            this.showMessage('HTML copied to clipboard!', 'success');
+            // Copy to clipboard - use direct approach
+            console.log('📋 [DEBUG] Attempting to copy to clipboard...');
+            console.log('📋 [DEBUG] HTML Blob size:', new Blob([styledHtml], { type: 'text/html' }).size);
+            console.log('📋 [DEBUG] Plain text Blob size:', new Blob([this.extractTextContent(htmlContent)], { type: 'text/plain' }).size);
+            console.log('📋 [DEBUG] Styled HTML preview:', styledHtml.substring(0, 500) + '...');
             
-        } catch (error) {
-            console.error('Copy error:', error);
+            let copySuccess = false;
+            let methodUsed = '';
             
-            // Fallback: copy as plain text
+            // Method 1: Enhanced execCommand approach (most reliable for WeChat)
             try {
-                const plainText = this.extractTextContent(this.preview.innerHTML);
-                await navigator.clipboard.writeText(plainText);
-                this.showMessage('Text copied to clipboard (HTML formatting unavailable)', 'success');
-            } catch (fallbackError) {
-                this.showMessage('Failed to copy to clipboard', 'error');
-                console.error('Fallback copy error:', fallbackError);
+                console.log('📋 [DEBUG] Method 1: Enhanced execCommand approach...');
+                
+                // Create a properly styled content div
+                const contentDiv = document.createElement('div');
+                contentDiv.contentEditable = true;
+                contentDiv.style.position = 'fixed';
+                contentDiv.style.left = '-999999px';
+                contentDiv.style.top = '-999999px';
+                contentDiv.style.width = '1000px';
+                contentDiv.style.height = '1000px';
+                contentDiv.style.overflow = 'hidden';
+                contentDiv.style.background = 'white';
+                contentDiv.style.padding = '20px';
+                contentDiv.style.fontFamily = 'Arial, sans-serif';
+                contentDiv.style.fontSize = '16px';
+                contentDiv.style.lineHeight = '1.6';
+                contentDiv.style.color = '#333';
+                
+                // Insert the styled HTML
+                contentDiv.innerHTML = styledHtml;
+                document.body.appendChild(contentDiv);
+                
+                // Force a reflow to ensure proper rendering
+                contentDiv.offsetHeight;
+                
+                // Select content with enhanced approach
+                const range = document.createRange();
+                range.selectNodeContents(contentDiv);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                
+                // Focus and try multiple copy attempts
+                contentDiv.focus();
+                let successful = false;
+                
+                for (let i = 0; i < 3; i++) {
+                    try {
+                        successful = document.execCommand('copy');
+                        if (successful) break;
+                        await new Promise(resolve => setTimeout(resolve, 100));
+                    } catch (e) {
+                        console.warn(`📋 [DEBUG] Copy attempt ${i + 1} failed:`, e);
+                    }
+                }
+                
+                // Clean up
+                document.body.removeChild(contentDiv);
+                selection.removeAllRanges();
+                
+                if (successful) {
+                    console.log('📋 [DEBUG] ✅ Enhanced execCommand successful');
+                    copySuccess = true;
+                    methodUsed = 'execCommand-enhanced';
+                } else {
+                    throw new Error('Enhanced execCommand failed');
+                }
+            } catch (error) {
+                console.warn('📋 [DEBUG] Method 1 failed:', error.message);
+                
+                // Method 2: Enhanced ClipboardItem API
+                try {
+                    console.log('📋 [DEBUG] Method 2: Enhanced ClipboardItem API...');
+                    
+                    // Create a complete HTML document for better compatibility
+                    const fullHtmlDocument = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            background: white;
+        }
+        .markdown-preview {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="markdown-preview">
+        ${styledHtml}
+    </div>
+</body>
+</html>`;
+                    
+                    const htmlBlob = new Blob([fullHtmlDocument], { type: 'text/html;charset=utf-8' });
+                    const textBlob = new Blob([this.extractTextContent(htmlContent)], { type: 'text/plain;charset=utf-8' });
+                    
+                    const clipboardItem = new ClipboardItem({
+                        'text/html': htmlBlob,
+                        'text/plain': textBlob
+                    });
+                    
+                    await navigator.clipboard.write([clipboardItem]);
+                    console.log('📋 [DEBUG] ✅ Enhanced ClipboardItem API successful');
+                    copySuccess = true;
+                    methodUsed = 'ClipboardItem-enhanced';
+                } catch (apiError) {
+                    console.warn('📋 [DEBUG] Method 2 failed:', apiError.message);
+                    
+                    // Method 3: Multiple fallback approaches
+                    try {
+                        console.log('📋 [DEBUG] Method 3: Multiple fallback approaches...');
+                        
+                        // Try different element types
+                        const elements = [
+                            { tag: 'textarea', value: styledHtml },
+                            { tag: 'input', value: styledHtml, type: 'text' }
+                        ];
+                        
+                        let fallbackSuccessful = false;
+                        for (const element of elements) {
+                            try {
+                                const el = document.createElement(element.tag);
+                                if (element.type) el.type = element.type;
+                                el.value = element.value;
+                                el.style.position = 'fixed';
+                                el.style.left = '-999999px';
+                                el.style.top = '-999999px';
+                                document.body.appendChild(el);
+                                el.select();
+                                if (element.tag === 'input') {
+                                    el.setSelectionRange(0, 99999);
+                                }
+                                
+                                const success = document.execCommand('copy');
+                                document.body.removeChild(el);
+                                
+                                if (success) {
+                                    console.log(`📋 [DEBUG] ✅ ${element.tag} fallback successful`);
+                                    fallbackSuccessful = true;
+                                    methodUsed = `${element.tag}-fallback`;
+                                    break;
+                                }
+                            } catch (e) {
+                                console.warn(`📋 [DEBUG] ${element.tag} fallback failed:`, e);
+                            }
+                        }
+                        
+                        if (fallbackSuccessful) {
+                            copySuccess = true;
+                        } else {
+                            throw new Error('All fallback methods failed');
+                        }
+                    } catch (fallbackError) {
+                        console.error('📋 [DEBUG] All methods failed:', fallbackError);
+                        
+                        // Last resort: plain text with detailed guidance
+                        try {
+                            console.log('📋 [DEBUG] Last resort: plain text...');
+                            const plainText = this.extractTextContent(htmlContent);
+                            await navigator.clipboard.writeText(plainText);
+                            this.showMessage('Only text copied. HTML may not be supported in your browser.', 'warning');
+                            return;
+                        } catch (lastError) {
+                            this.showMessage('Failed to copy to clipboard', 'error');
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (copySuccess) {
+                console.log(`📋 [DEBUG] ✅ Copy successful using method: ${methodUsed}`);
+                this.showMessage(`HTML copied to clipboard! (${methodUsed})`, 'success');
+                
+                // Show the copied HTML in console for verification
+                console.log('📋 [DEBUG] Copied HTML content:', styledHtml);
+                console.log('📋 [DEBUG] Expected paste result (first 200 chars):', styledHtml.substring(0, 200));
+                
+                // Also provide manual copy option as backup
+                this.showManualCopyOption(styledHtml);
             }
             
         } finally {
@@ -677,6 +903,167 @@ Start typing or import a Markdown file to begin!`;
         const tempDiv = document.createElement('div');
         tempDiv.innerHTML = html;
         return tempDiv.textContent || tempDiv.innerText || '';
+    }
+
+    showManualCopyOption(htmlContent) {
+        // Create a modal or panel to show HTML content for manual copying
+        const existingPanel = document.getElementById('manual-copy-panel');
+        if (existingPanel) {
+            existingPanel.remove();
+        }
+
+        const panel = document.createElement('div');
+        panel.id = 'manual-copy-panel';
+        panel.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 600px;
+            max-height: 70vh;
+            background: white;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            padding: 20px;
+            z-index: 10000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            font-family: monospace;
+            font-size: 12px;
+        `;
+
+        panel.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h3 style="margin: 0; color: #333;">Manual Copy Option</h3>
+                <button onclick="this.parentElement.parentElement.remove()" 
+                        style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">
+                    Close
+                </button>
+            </div>
+            <p style="margin: 0 0 10px 0; color: #666; font-family: Arial;">
+                If automatic copying doesn't work, you can manually copy the HTML below:
+            </p>
+            <textarea readonly style="width: 100%; height: 300px; border: 1px solid #ccc; border-radius: 4px; padding: 10px; font-family: monospace; font-size: 11px; resize: vertical;"
+                      onclick="this.select()">${htmlContent}</textarea>
+            <div style="margin-top: 10px; text-align: center;">
+                <button onclick="document.getElementById('manual-copy-panel').querySelector('textarea').select(); document.execCommand('copy'); alert('HTML copied to clipboard!');" 
+                        style="background: #28a745; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-right: 10px;">
+                    Copy HTML
+                </button>
+                <button onclick="document.getElementById('manual-copy-panel').remove()" 
+                        style="background: #6c757d; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">
+                    Close
+                </button>
+            </div>
+        `;
+
+        document.body.appendChild(panel);
+    }
+
+    getTemplateCSS(cssUrl) {
+        try {
+            // Try to get CSS from loaded link elements
+            const linkElement = document.querySelector(`link[href="${cssUrl}"]`);
+            if (linkElement) {
+                // Return a simplified version of the theme styles
+                return this.generateThemeStyles(this.templateManager?.currentTemplate || 'anthropic');
+            }
+            
+            // Fallback: generate theme styles based on template ID
+            return this.generateThemeStyles(this.templateManager?.currentTemplate || 'anthropic');
+        } catch (error) {
+            console.warn('Failed to get template CSS:', error);
+            return '';
+        }
+    }
+
+    getMainCSS() {
+        // Return essential inline styles for WeChat compatibility
+        return `
+            .markdown-preview { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; line-height: 1.6; color: #333; max-width: 100%; }
+            .markdown-preview h1, .markdown-preview h2, .markdown-preview h3, .markdown-preview h4, .markdown-preview h5, .markdown-preview h6 { 
+                margin-top: 1.5em; margin-bottom: 0.5em; font-weight: 600; line-height: 1.4; 
+            }
+            .markdown-preview h1 { font-size: 2em; border-bottom: 2px solid #e1e4e8; padding-bottom: 0.3em; }
+            .markdown-preview h2 { font-size: 1.5em; border-bottom: 1px solid #e1e4e8; padding-bottom: 0.3em; }
+            .markdown-preview h3 { font-size: 1.25em; }
+            .markdown-preview h4 { font-size: 1em; }
+            .markdown-preview p { margin-bottom: 1em; }
+            .markdown-preview ul, .markdown-preview ol { margin-bottom: 1em; padding-left: 2em; }
+            .markdown-preview li { margin-bottom: 0.25em; }
+            .markdown-preview blockquote { 
+                margin: 1em 0; padding: 0 1em; border-left: 4px solid #dfe2e5; color: #6a737d; 
+            }
+            .markdown-preview code { 
+                background-color: #f6f8fa; padding: 0.2em 0.4em; margin: 0; font-size: 85%; border-radius: 3px; 
+                font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; 
+            }
+            .markdown-preview pre { 
+                background-color: #f6f8fa; padding: 16px; overflow: auto; border-radius: 6px; margin-bottom: 1em; 
+            }
+            .markdown-preview pre code { 
+                background-color: transparent; padding: 0; margin: 0; font-size: 100%; 
+            }
+            .markdown-preview table { 
+                border-collapse: collapse; width: 100%; margin-bottom: 1em; 
+            }
+            .markdown-preview th, .markdown-preview td { 
+                border: 1px solid #dfe2e5; padding: 6px 13px; text-align: left; 
+            }
+            .markdown-preview th { 
+                background-color: #f6f8fa; font-weight: 600; 
+            }
+            .markdown-preview tr:nth-child(even) { 
+                background-color: #f8f9fa; 
+            }
+            .markdown-preview a { color: #0366d6; text-decoration: none; }
+            .markdown-preview a:hover { text-decoration: underline; }
+            .markdown-preview strong { font-weight: 600; }
+            .markdown-preview em { font-style: italic; }
+            .markdown-preview hr { 
+                height: 0.25em; padding: 0; margin: 24px 0; background-color: #e1e4e8; border: 0; 
+            }
+            .markdown-preview img { max-width: 100%; height: auto; }
+        `;
+    }
+
+    generateThemeStyles(templateId) {
+        const themeStyles = {
+            'anthropic': `
+                .theme-anthropic { color: #333; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+                .theme-anthropic h1 { color: #111827; border-bottom-color: #e5e7eb; }
+                .theme-anthropic h2 { color: #111827; border-bottom-color: #e5e7eb; }
+                .theme-anthropic a { color: #3b82f6; }
+                .theme-anthropic code { background-color: #f3f4f6; }
+                .theme-anthropic pre { background-color: #f3f4f6; }
+            `,
+            'neizi': `
+                .theme-neizi { color: #263238; font-family: 'PingFang SC', 'Microsoft YaHei', serif; }
+                .theme-neizi h1 { color: #1a237e; border-bottom-color: #c5cae9; }
+                .theme-neizi h2 { color: #1a237e; border-bottom-color: #c5cae9; }
+                .theme-neizi a { color: #3949ab; }
+                .theme-neizi code { background-color: #e8eaf6; }
+                .theme-neizi pre { background-color: #e8eaf6; }
+            `,
+            'tech': `
+                .theme-tech { color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, monospace; }
+                .theme-tech h1 { color: #60a5fa; border-bottom-color: #1e40af; }
+                .theme-tech h2 { color: #60a5fa; border-bottom-color: #1e40af; }
+                .theme-tech a { color: #fbbf24; }
+                .theme-tech code { background-color: #1e293b; color: #fbbf24; }
+                .theme-tech pre { background-color: #1e293b; color: #e2e8f0; }
+            `,
+            'academic': `
+                .theme-academic { color: #333; font-family: 'Times New Roman', serif; }
+                .theme-academic h1 { color: #1a1a1a; border-bottom-color: #666; }
+                .theme-academic h2 { color: #1a1a1a; border-bottom-color: #666; }
+                .theme-academic a { color: #0066cc; }
+                .theme-academic code { background-color: #f5f5f5; }
+                .theme-academic pre { background-color: #f5f5f5; }
+            `
+        };
+        
+        return themeStyles[templateId] || themeStyles['anthropic'];
     }
 
     toggleFocus() {

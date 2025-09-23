@@ -8,6 +8,8 @@ class MathFormulaSupport {
         this.initialized = false;
         this.mathJaxLoaded = false;
         this.formulaCount = 0;
+        this.waitForMathJaxAttempts = 0;
+        this.maxAttempts = 50; // 5秒最大等待时间
     }
 
     /**
@@ -17,7 +19,7 @@ class MathFormulaSupport {
         if (this.initialized) return;
 
         try {
-            await this.loadMathJax();
+            await this.waitForMathJax();
             this.configureMathJax();
             this.initialized = true;
             console.log('MathJax support initialized successfully');
@@ -28,62 +30,56 @@ class MathFormulaSupport {
     }
 
     /**
-     * Load MathJax library
+     * Wait for MathJax to be loaded (since it's loaded async in HTML)
      */
-    async loadMathJax() {
+    async waitForMathJax() {
         return new Promise((resolve, reject) => {
-            if (typeof MathJax !== 'undefined') {
-                this.mathJaxLoaded = true;
-                resolve();
-                return;
-            }
-
-            // Create MathJax script tag
-            const script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
-            script.async = true;
-            script.onload = () => {
-                this.mathJaxLoaded = true;
-                resolve();
+            const checkMathJax = () => {
+                if (typeof MathJax !== 'undefined' && typeof MathJax.typeset === 'function') {
+                    this.mathJaxLoaded = true;
+                    resolve();
+                } else if (this.waitForMathJaxAttempts >= this.maxAttempts) {
+                    reject(new Error('MathJax loading timeout'));
+                } else {
+                    this.waitForMathJaxAttempts++;
+                    setTimeout(checkMathJax, 100); // 每100ms检查一次
+                }
             };
-            script.onerror = () => {
-                reject(new Error('Failed to load MathJax'));
-            };
-
-            document.head.appendChild(script);
+            
+            checkMathJax();
         });
     }
 
     /**
-     * Configure MathJax options
+     * Configure MathJax options for MathJax v3
      */
     configureMathJax() {
         if (typeof MathJax === 'undefined') return;
 
-        // Configure MathJax for better performance and compatibility
-        window.MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true,
-                processEnvironments: true,
-                packages: {
-                    '[+]': ['base', 'ams', 'newcommand', 'configmacros']
-                }
-            },
-            options: {
-                ignoreHtmlClass: 'tex2jax_ignore',
-                processHtmlClass: 'tex2jax_process'
-            },
-            startup: {
-                ready: () => {
-                    MathJax.startup.defaultReady();
-                    MathJax.startup.promise.then(() => {
-                        console.log('MathJax is ready');
-                    });
-                }
+        // MathJax v3 is already configured via HTML script, just ensure proper settings
+        try {
+            // Set global MathJax configuration if not already set
+            if (!window.MathJax) {
+                window.MathJax = {
+                    tex: {
+                        inlineMath: [['$', '$'], ['\\(', '\\)']],
+                        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                        processEscapes: true,
+                        processEnvironments: true
+                    },
+                    options: {
+                        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+                    },
+                    startup: {
+                        typeset: false  // We'll trigger typeset manually
+                    }
+                };
             }
-        };
+            
+            console.log('MathJax configuration completed');
+        } catch (error) {
+            console.warn('MathJax configuration warning:', error);
+        }
     }
 
     /**

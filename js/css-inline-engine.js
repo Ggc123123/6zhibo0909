@@ -23,10 +23,11 @@ class CSSInlineEngine {
                 const selectors = match[1].trim();
                 const declarations = match[2].trim();
                 
+                const selectorArray = selectors.split(',').map(s => s.trim());
                 this.cssRules.push({
-                    selectors: selectors.split(',').map(s => s.trim()),
+                    selectors: selectorArray,
                     declarations: this.parseDeclarations(declarations),
-                    specificity: this.calculateSelectorsSpecificity(selectors)
+                    specificity: this.calculateSelectorsSpecificity(selectorArray)
                 });
             }
         });
@@ -165,12 +166,20 @@ class CSSInlineEngine {
         
         this.cssRules.forEach(rule => {
             rule.selectors.forEach(selector => {
-                if (this.elementMatchesSelector(element, selector)) {
+                const matches = this.elementMatchesSelector(element, selector);
+                if (matches) {
+                    console.log(`✅ [CSS Engine] Selector "${selector}" matches element`, element.tagName);
                     // Merge declarations with existing ones
                     Object.assign(matchingStyles, rule.declarations);
+                } else {
+                    console.log(`❌ [CSS Engine] Selector "${selector}" does NOT match element`, element.tagName, element.className);
                 }
             });
         });
+        
+        if (Object.keys(matchingStyles).length > 0) {
+            console.log(`✅ [CSS Engine] Found ${Object.keys(matchingStyles).length} matching styles for element`, element.tagName);
+        }
         
         return matchingStyles;
     }
